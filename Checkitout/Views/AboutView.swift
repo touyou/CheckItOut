@@ -46,6 +46,7 @@ struct AboutView: View {
 
                 Section {
                     AboutLinkRow(title: "プライバシーポリシー", systemImage: "hand.raised", destination: AppLinks.privacy)
+                    AboutLinkRow(title: "特定商取引法に基づく表記", systemImage: "building.columns", destination: AppLinks.legalNotice)
                     NavigationLink {
                         LicensesView()
                     } label: {
@@ -112,6 +113,7 @@ enum AppLinks {
     static let writeReview = URL(string: "https://apps.apple.com/app/id1209866956?action=write-review")!
     static let support = URL(string: "https://touyou.dev/checkitout/support")!
     static let privacy = URL(string: "https://touyou.dev/checkitout/privacy")!
+    static let legalNotice = URL(string: "https://touyou.dev/legal#checkitout")!
     static let developer = URL(string: "https://touyou.dev")!
 
     static var version: String {
