@@ -565,6 +565,22 @@
         }
       }
     },
+    "特定商取引法に基づく表記" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal Notice (Japan)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特定商取引法に基づく表記"
+          }
+        }
+      }
+    },
     "確認せずにサウンドを削除します。" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
