@@ -87,7 +87,11 @@ enum Mode {
 
 extension Font {
     /// The app's brand font (registered via `UIAppFonts` in Info.plist).
-    static func brand(_ size: CGFloat) -> Font {
-        .custom("Corporate-Logo-Bold", size: size)
+    /// `relativeTo` を渡すと文字の大きさの設定に合わせて伸びる。渡さない所は固定の大きさで組んだ部品
+    static func brand(_ size: CGFloat, relativeTo style: Font.TextStyle? = nil) -> Font {
+        if let style {
+            return .custom("Corporate-Logo-Bold", size: size, relativeTo: style)
+        }
+        return .custom("Corporate-Logo-Bold", size: size)
     }
 }

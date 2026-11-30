@@ -58,7 +58,16 @@ struct PadButton: View {
                     .buttonStyle(PadButtonStyle(pad: pad))
             }
         }
+        // 音のないパッドは中身が空で名前が無くなるので、位置を名前にして音は値にする
+        .accessibilityLabel(Text("パッド \(pad.slot + 1)"))
+        .accessibilityValue(assignedName.map { Text(verbatim: $0) } ?? Text("未割り当て"))
+        .accessibilityInputLabels(inputLabels)
         .accessibilityIdentifier("pad-\(pad.slot)")
+    }
+
+    /// 音声コントロールで「パッド 3 をタップ」とも音の名前でも押せるようにする
+    private var inputLabels: [Text] {
+        [Text("パッド \(pad.slot + 1)")] + (assignedName.map { [Text(verbatim: $0)] } ?? [])
     }
 }
 
@@ -71,7 +80,10 @@ private struct PadLabel: View {
             .overlay {
                 if let assignedName {
                     Text(assignedName)
-                        .font(.brand(11))
+                        .font(.brand(11, relativeTo: .caption2))
+                        // パッドの大きさは文字で変わらないので、大きな文字では縮めて収める
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.5)
                         .foregroundStyle(.white)
                         .padding(4)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
