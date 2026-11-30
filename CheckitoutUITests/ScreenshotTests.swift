@@ -93,7 +93,9 @@ final class ScreenshotTests: XCTestCase {
         // 1. The board in play mode, pads filled by the fixture.
         let modePicker = app.segmentedControls["modePicker"]
         XCTAssertTrue(modePicker.waitForExistence(timeout: 30), "Main screen should show the mode picker")
-        XCTAssertTrue(app.staticTexts["バスドラ"].firstMatch.waitForExistence(timeout: 10),
+        // パッドの音の名前は VoiceOver の値として出る（名前は「パッド n」）
+        let seededPad = app.buttons.matching(NSPredicate(format: "value == %@", "バスドラ")).firstMatch
+        XCTAssertTrue(seededPad.waitForExistence(timeout: 10),
                       "Screenshot fixture should have seeded the sounds")
         settle()
         capture("01-play")
