@@ -477,6 +477,22 @@
         }
       }
     },
+    "パッド %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッド %lld"
+          }
+        }
+      }
+    },
     "パッドの番号は 1 から 16 で指定してください。" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -545,6 +561,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新しい音"
+          }
+        }
+      }
+    },
+    "未割り当て" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not assigned"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未割り当て"
           }
         }
       }
