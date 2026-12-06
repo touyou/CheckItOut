@@ -34,8 +34,7 @@ cd "$(dirname "$0")/.."
 ROOT="$PWD"
 OUT="$ROOT/Screenshots"
 WORK="${SCREENSHOT_WORK_DIR:-$ROOT/.screenshot-runs}"
-# The UI is Japanese only (no localizations yet), so that is the only locale by default.
-LOCALES="${LOCALES:-ja}"
+LOCALES="${LOCALES:-ja en}"
 
 TESTID="CheckitoutUITests/ScreenshotTests"
 
