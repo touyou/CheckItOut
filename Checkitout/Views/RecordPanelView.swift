@@ -86,17 +86,25 @@ struct RecordPanelView: View {
 private struct TransportButtons: View {
     let recorder: Recorder
 
+    /// Only the next step is prominent: record first, stop while recording, then listen back.
+    private var nextStep: String {
+        if recorder.isRecording { "STOP" } else if recorder.hasRecording { "PLAY" } else { "REC" }
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             TransportButton(label: "REC", symbol: "record.circle", tint: .red,
+                            isProminent: nextStep == "REC",
                             disabled: recorder.isRecording) {
                 recorder.startRecording()
             }
             TransportButton(label: "STOP", symbol: "stop.fill",
+                            isProminent: nextStep == "STOP",
                             disabled: !recorder.isRecording) {
                 recorder.stopRecording()
             }
             TransportButton(label: "PLAY", symbol: "play.fill",
+                            isProminent: nextStep == "PLAY",
                             disabled: recorder.isRecording || !recorder.hasRecording) {
                 recorder.playPreview()
             }
@@ -181,16 +189,24 @@ struct TransportButton: View {
     let label: String
     let symbol: String
     var tint: Color? = nil
+    var isProminent = false
     let disabled: Bool
     let action: () -> Void
 
     var body: some View {
+        if isProminent {
+            button.buttonStyle(.glassProminent)
+        } else {
+            button.buttonStyle(.glass)
+        }
+    }
+
+    private var button: some View {
         Button(action: action) {
             Label(label, systemImage: symbol)
                 .font(.brand(14))
                 .lineLimit(1)
         }
-        .buttonStyle(.glass)
         .tint(tint)
         .disabled(disabled)
     }
