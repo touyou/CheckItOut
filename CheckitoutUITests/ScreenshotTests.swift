@@ -1,12 +1,7 @@
-//
-//  ScreenshotTests.swift
-//  CheckitoutUITests
-//
-//  Captures the App Store submission screenshots. Not a behaviour test: it
-//  drives the app to each screen and attaches an image.
-//  `scripts/capture_screenshots.sh` runs it per destination and locale and
-//  extracts the attachments.
-//
+// Captures the App Store submission screenshots. Not a behaviour test: it
+// drives the app to each screen and attaches an image.
+// `scripts/capture_screenshots.sh` runs it per destination and locale and
+// extracts the attachments.
 
 import XCTest
 

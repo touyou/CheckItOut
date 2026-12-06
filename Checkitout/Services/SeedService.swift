@@ -1,10 +1,3 @@
-//
-//  SeedService.swift
-//  Checkitout
-//
-//  The bundled sounds a fresh install starts with.
-//
-
 import Foundation
 import SwiftData
 
@@ -41,7 +34,6 @@ enum SeedService {
         add("14menta-_cut", "メンター")
         #endif
 
-        // Default sounds, pre-assigned to pads 0/1/2 (matching the original app).
         add("touyou", "バスドラ", padNum: 0)
         add("15minnade_cut", "みんなで", padNum: 1)
         add("16chekera_cut", "チェケラ", padNum: 2)

@@ -1,11 +1,3 @@
-//
-//  CheckitoutApp.swift
-//  Checkitout
-//
-//  SwiftUI app entry point. Sets up the SwiftData container and hosts the
-//  single-screen soundboard UI.
-//
-
 import SwiftUI
 import SwiftData
 import AppIntents
@@ -71,14 +63,12 @@ struct CheckitoutApp: App {
     }
 }
 
-/// `UserDefaults` keys of the app's settings.
 enum SettingsKey {
     /// Pads play the moment a finger touches them instead of on release.
     /// Off by default: on release, sliding off a pad cancels the press.
     static let playOnTouchDown = "playOnTouchDown"
 }
 
-/// The three interaction modes of the soundboard.
 enum Mode {
     case play
     case edit

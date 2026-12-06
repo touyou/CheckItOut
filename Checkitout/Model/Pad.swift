@@ -1,10 +1,3 @@
-//
-//  Pad.swift
-//  Checkitout
-//
-//  The 16 pads of the grid and their colors.
-//
-
 import Foundation
 
 enum PadColor {

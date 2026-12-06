@@ -1,10 +1,5 @@
-//
-//  SoundEntity.swift
-//  Checkitout
-//
-//  A soundboard sound as the system sees it, so Siri and Shortcuts can name
-//  the sound to play. Backed by `SoundData`; the id is its `storageKey`.
-//
+// A soundboard sound as the system sees it, so Siri and Shortcuts can name
+// the sound to play. Backed by `SoundData`; the id is its `storageKey`.
 
 import AppIntents
 import SwiftData

@@ -1,11 +1,3 @@
-//
-//  SoundData.swift
-//  Checkitout
-//
-//  SwiftData model for a single sound (either a bundled sample or a user
-//  recording). Replaces the former RealmSwift `Object` model.
-//
-
 import Foundation
 import SwiftData
 
@@ -21,7 +13,6 @@ final class SoundData {
     var displayName: String
     /// Assigned pad slot, or -1 when unassigned.
     var padNum: Int
-    /// Stable ordering for the sound list (was the Realm `id`).
     var sortIndex: Int
 
     init(storageKey: String,

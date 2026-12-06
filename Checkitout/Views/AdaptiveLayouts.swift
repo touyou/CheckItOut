@@ -1,16 +1,6 @@
-//
-//  AdaptiveLayouts.swift
-//  Checkitout
-//
-//  Portrait, landscape, and iPhone Duo half-open layouts, and the morph that
-//  moves the shared pieces between them.
-//
-
 import SwiftUI
 import SwiftData
 
-/// Landscape / wide windows: pad grid on the left, a narrow right column with
-/// the logo, sound list, and mode controls.
 struct LandscapeLayout: View {
     let sounds: [SoundData]
     let mode: Mode
@@ -66,8 +56,6 @@ struct PortraitLayout: View {
     }
 }
 
-/// iPhone Duo half-open: the pad grid fills one side of the fold and the
-/// logo, sound list, and mode controls go on the other.
 @available(iOS 27.1, *)
 struct HingeSplitLayout: View {
     let sounds: [SoundData]
@@ -164,7 +152,6 @@ private struct MorphingModifier: ViewModifier {
 }
 
 extension View {
-    /// Ties this piece to its counterpart in the other layouts.
     func morphing(_ piece: LayoutPiece) -> some View {
         modifier(MorphingModifier(piece: piece))
     }

@@ -1,13 +1,8 @@
-//
-//  ScreenshotFixture.swift
-//  Checkitout
-//
-//  Presentable, deterministic state for the App Store screenshots. Active only
-//  when the UI test launches the app with `-uitest-screenshot-fixture`
-//  (see `CheckitoutUITests/ScreenshotTests.swift` and
-//  `scripts/capture_screenshots.sh`), and compiled out of Release builds, so
-//  production behaviour is untouched.
-//
+// Presentable, deterministic state for the App Store screenshots. Active only
+// when the UI test launches the app with `-uitest-screenshot-fixture`
+// (see `CheckitoutUITests/ScreenshotTests.swift` and
+// `scripts/capture_screenshots.sh`), and compiled out of Release builds, so
+// production behaviour is untouched.
 
 import Foundation
 import SwiftData
@@ -36,7 +31,6 @@ enum ScreenshotFixture {
         #endif
     }
 
-    /// The name pre-filled in the recording panel.
     static let recordingTitle = "チェックイットアウト！"
 
     /// Inserts a full-looking board: most pads assigned, a few sounds still

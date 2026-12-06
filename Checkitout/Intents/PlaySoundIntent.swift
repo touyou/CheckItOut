@@ -1,11 +1,6 @@
-//
-//  PlaySoundIntent.swift
-//  Checkitout
-//
-//  Plays one sound by name ("Hey Siri, play チェケラ in Checkitout"). The
-//  in-app pads keep their own preloaded players for latency; both resolve
-//  the file through `SoundData.resolvedURL`.
-//
+// Plays one sound by name ("Hey Siri, play チェケラ in Checkitout"). The
+// in-app pads keep their own preloaded players for latency; both resolve
+// the file through `SoundData.resolvedURL`.
 
 import AppIntents
 

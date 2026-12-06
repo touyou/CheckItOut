@@ -1,13 +1,5 @@
-//
-//  ModeControls.swift
-//  Checkitout
-//
-//  The brand logo and the play / edit / record controls.
-//
-
 import SwiftUI
 
-/// The brand logo, shared by both layouts.
 struct LogoView: View {
     var body: some View {
         Image("Logo")

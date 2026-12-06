@@ -1,14 +1,5 @@
-//
-//  Migration.swift
-//  Checkitout
-//
-//  A one-shot migration that imports the legacy RealmSwift database into
-//  SwiftData for existing users (fresh installs are seeded by SeedService).
-//
-//  NOTE: RealmSwift is retained *only* for this transitional migration path.
-//  Once the installed base has migrated it (and the `didMigrate` flag) can be
-//  removed, leaving the app free of third-party dependencies.
-//
+// A one-shot migration that imports the legacy RealmSwift database into
+// SwiftData for existing users (fresh installs are seeded by SeedService).
 
 import Foundation
 import SwiftData
