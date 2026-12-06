@@ -80,13 +80,13 @@ private struct PadLabel: View {
             .overlay {
                 if let assignedName {
                     Text(assignedName)
-                        .font(.brand(11, relativeTo: .caption2))
-                        // パッドの大きさは文字で変わらないので、大きな文字では縮めて収める
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.5)
+                        .font(.brand(15, relativeTo: .subheadline))
+                        // パッドの大きさは文字で変わらないので、長い名前や大きな文字では 1 行のまま縮めて収める
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
                         .foregroundStyle(.white)
-                        .padding(4)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                        .padding(6)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 }
             }
     }
