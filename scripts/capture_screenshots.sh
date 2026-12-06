@@ -24,7 +24,7 @@
 #   duo-closed  shoot the folded Duo (a freshly booted Duo is folded)
 #   duo-open    unfold it in DeviceHub first
 #
-# Unfolded, the test captures the inner screen (`SCREENSHOT_DUO_OPEN`). Its
+# Unfolded, `XCUIScreen.main` is the inner screen (`SCREENSHOT_DUO_OPEN`). Its
 # framebuffer stays portrait-shaped, so this script turns it 90° clockwise and
 # sizes it to 2853x2007.
 
@@ -34,21 +34,20 @@ cd "$(dirname "$0")/.."
 ROOT="$PWD"
 OUT="$ROOT/Screenshots"
 WORK="${SCREENSHOT_WORK_DIR:-$ROOT/.screenshot-runs}"
-# The UI is Japanese only (no localizations yet), so that is the only locale by default.
-LOCALES="${LOCALES:-ja}"
+LOCALES="${LOCALES:-ja en}"
 
 TESTID="CheckitoutUITests/ScreenshotTests"
 
-# iPhone Duo only exists on the iOS 27.1 runtime.
-DUO_DEST="${DUO_DEST:-platform=iOS Simulator,name=iPhone Duo,OS=27.1}"
+# The OS pins the destination to one runtime: iPhone Duo also exists on an older one.
+DUO_DEST="${DUO_DEST:-platform=iOS Simulator,name=iPhone Duo,OS=27.3}"
 DUO_OPEN_SIZE="2853x2007"
 # The folded Duo's inner screen (all black) captures smaller than this.
 DUO_INNER_BLANK_MAX_BYTES=1000000
 
 # platform | destination
 PLATFORMS=(
-  "iphone|${IPHONE_DEST:-platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0}"
-  "ipad|${IPAD_DEST:-platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0}"
+  "iphone|${IPHONE_DEST:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}"
+  "ipad|${IPAD_DEST:-platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.3}"
   "duo-closed|$DUO_DEST"
   "duo-open|$DUO_DEST"
 )
@@ -193,8 +192,8 @@ capture() {
       fi ;;
   esac
 
-  # Only for the unfolded Duo: have the test capture the inner screen (the test
-  # sees it without the TEST_RUNNER_ prefix).
+  # Only for the unfolded Duo: the test skips the landscape shot and keeps the raw
+  # framebuffer for this script to turn (it sees the variable without the TEST_RUNNER_ prefix).
   local duo_open=0
   if [ "$platform" = "duo-open" ]; then
     duo_open=1

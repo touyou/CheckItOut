@@ -1,11 +1,3 @@
-//
-//  ContentView.swift
-//  Checkitout
-//
-//  The single-screen soundboard: picks the layout for the window shape and
-//  owns the playback, recording, and editing actions.
-//
-
 import SwiftUI
 import SwiftData
 import AppIntents
@@ -167,7 +159,7 @@ struct ContentView: View {
             Task {
                 let granted = await recorder.requestPermission()
                 if !granted {
-                    errorMessage = "マイクの使用が許可されていません。設定から許可してください。"
+                    errorMessage = String(localized: "マイクの使用が許可されていません。設定から許可してください。")
                 }
             }
         }
@@ -192,7 +184,7 @@ struct ContentView: View {
         do {
             try library.assign(selected, toSlot: slot)
         } catch {
-            errorMessage = "パッドに割り当てられませんでした。"
+            errorMessage = String(localized: "パッドに割り当てられませんでした。")
         }
         self.selectedID = nil
     }
@@ -200,7 +192,7 @@ struct ContentView: View {
     private func save(title: String) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            errorMessage = "名前を設定してください。"
+            errorMessage = String(localized: "名前を設定してください。")
             return
         }
         do {
@@ -223,14 +215,13 @@ struct ContentView: View {
                 }
             }
         } catch {
-            errorMessage = "セーブに失敗しました。"
+            errorMessage = String(localized: "セーブに失敗しました。")
         }
     }
 
 }
 
 extension View {
-    /// Shows `message` as an alert while `isActive`, clearing it on dismiss.
     fileprivate func errorAlert(_ message: Binding<String?>, isActive: Bool) -> some View {
         alert("エラー", isPresented: Binding(get: { isActive && message.wrappedValue != nil },
                                            set: { if !$0 { message.wrappedValue = nil } })) {

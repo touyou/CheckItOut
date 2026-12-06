@@ -1,10 +1,3 @@
-//
-//  SoundListView.swift
-//  Checkitout
-//
-//  The list of recorded and bundled sounds.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -26,6 +19,8 @@ struct SoundListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        // The grouped list's default top inset left an empty band above the first row.
+        .contentMargins(.top, 8, for: .scrollContent)
         .accessibilityIdentifier("soundList")
         .environment(\.editMode, .constant(mode == .edit ? .active : .inactive))
         .glassEffect(.regular, in: .rect(cornerRadius: 16))
@@ -38,11 +33,11 @@ struct SoundRow: View {
     var body: some View {
         HStack {
             Text(sound.displayName)
-                .font(.brand(15))
+                .font(.brand(15, relativeTo: .body))
                 .foregroundStyle(.white)
             Spacer()
             Text(sound.padNum >= 0 ? "PAD \(sound.padNum + 1)" : "NONE")
-                .font(.brand(13))
+                .font(.brand(13, relativeTo: .subheadline))
                 .foregroundStyle(.white.opacity(0.7))
         }
     }

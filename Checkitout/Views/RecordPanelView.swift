@@ -1,11 +1,3 @@
-//
-//  RecordPanelView.swift
-//  Checkitout
-//
-//  The recording panel: live waveform, transport controls, title field, and
-//  save. Presented as a sheet while in record mode.
-//
-
 import SwiftUI
 
 struct RecordPanelView: View {
@@ -60,6 +52,7 @@ struct RecordPanelView: View {
                     Button("閉じる", systemImage: "xmark", role: .close) {
                         onClose()
                     }
+                    .accessibilityIdentifier("closeRecordPanel")
                 }
                 ToolbarItem(placement: savePlacement) {
                     Button("保存", systemImage: "square.and.arrow.down", role: .confirm) {
@@ -86,17 +79,25 @@ struct RecordPanelView: View {
 private struct TransportButtons: View {
     let recorder: Recorder
 
+    /// Only the next step is prominent: record first, stop while recording, then listen back.
+    private var nextStep: String {
+        if recorder.isRecording { "STOP" } else if recorder.hasRecording { "PLAY" } else { "REC" }
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             TransportButton(label: "REC", symbol: "record.circle", tint: .red,
+                            isProminent: nextStep == "REC",
                             disabled: recorder.isRecording) {
                 recorder.startRecording()
             }
             TransportButton(label: "STOP", symbol: "stop.fill",
+                            isProminent: nextStep == "STOP",
                             disabled: !recorder.isRecording) {
                 recorder.stopRecording()
             }
             TransportButton(label: "PLAY", symbol: "play.fill",
+                            isProminent: nextStep == "PLAY",
                             disabled: recorder.isRecording || !recorder.hasRecording) {
                 recorder.playPreview()
             }
@@ -181,16 +182,24 @@ struct TransportButton: View {
     let label: String
     let symbol: String
     var tint: Color? = nil
+    var isProminent = false
     let disabled: Bool
     let action: () -> Void
 
     var body: some View {
+        if isProminent {
+            button.buttonStyle(.glassProminent)
+        } else {
+            button.buttonStyle(.glass)
+        }
+    }
+
+    private var button: some View {
         Button(action: action) {
             Label(label, systemImage: symbol)
                 .font(.brand(14))
                 .lineLimit(1)
         }
-        .buttonStyle(.glass)
         .tint(tint)
         .disabled(disabled)
     }
@@ -198,8 +207,6 @@ struct TransportButton: View {
 
 // MARK: - Waveform
 
-/// Renders the rolling amplitude samples as a centered, mirrored waveform,
-/// reproducing the look of the previous EZAudioPlot.
 struct WaveformView: View {
     let samples: [Float]
 

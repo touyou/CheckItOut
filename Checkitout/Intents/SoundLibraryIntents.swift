@@ -1,16 +1,10 @@
-//
-//  SoundLibraryIntents.swift
-//  Checkitout
-//
-//  Editing the board from Siri and Shortcuts. The delete alert runs
-//  `DeleteSoundNowIntent` because a confirmation from an in-app button has
-//  nowhere to appear; Siri and Shortcuts get the asking `DeleteSoundIntent`.
-//  Every intent here writes to the store, so each is pinned to the app process.
-//
+// Editing the board from Siri and Shortcuts. The delete alert runs
+// `DeleteSoundNowIntent` because a confirmation from an in-app button has
+// nowhere to appear; Siri and Shortcuts get the asking `DeleteSoundIntent`.
+// Every intent here writes to the store, so each is pinned to the app process.
 
 import AppIntents
 
-/// Puts a sound on one of the 16 pads.
 struct AssignSoundToPadIntent: AppIntent {
     static let title: LocalizedStringResource = "サウンドをパッドに割り当てる"
     static let description = IntentDescription(
@@ -105,7 +99,6 @@ struct DeleteSoundNowIntent: AppIntent {
     }
 }
 
-/// Opens the record panel.
 struct StartRecordingIntent: AppIntent {
     static let title: LocalizedStringResource = "録音を始める"
     static let description = IntentDescription("チェケラを開いて、新しいサウンドを録音する画面を出します。", searchKeywords: ["マイク", "新しい音"])

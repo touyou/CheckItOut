@@ -1,19 +1,9 @@
-//
-//  AudioEngine.swift
-//  Checkitout
-//
-//  Native audio: session management, pad playback, and recording with a live
-//  waveform derived from an AVAudioEngine input tap. Replaces EZAudio.
-//
-
 import Foundation
 import AVFoundation
 import Observation
 
 // MARK: - Audio session
 
-/// Centralizes AVAudioSession transitions with proper error handling
-/// (the previous implementation force-tried these and crashed on failure).
 enum AudioSessionManager {
     static func configureForPlayback() throws {
         let session = AVAudioSession.sharedInstance()
@@ -56,7 +46,6 @@ final class PadPlayerEngine {
 
         var sounding: AVAudioPlayer { players[current] }
 
-        /// Switches to the other player and returns it.
         func swap() -> AVAudioPlayer {
             current = 1 - current
             return players[current]
@@ -67,7 +56,6 @@ final class PadPlayerEngine {
         }
     }
 
-    /// Rebuilds the 16 pad players from the current sound assignments.
     func rebuild(from sounds: [SoundData]) {
         for pair in players { pair?.stop() }
         players = Array(repeating: nil, count: 16)
@@ -84,7 +72,6 @@ final class PadPlayerEngine {
         }
     }
 
-    /// Plays the pad in `slot`, restarting from the top if already playing.
     func play(slot: Int) {
         guard (0..<16).contains(slot), let pair = players[slot] else { return }
         let previous = pair.sounding
@@ -171,7 +158,7 @@ final class Recorder {
             recorder.record()
             isRecording = true
         } catch {
-            errorMessage = "録音の開始に失敗しました。マイクの使用を許可しているか確認してください。"
+            errorMessage = String(localized: "録音の開始に失敗しました。マイクの使用を許可しているか確認してください。")
             teardownEngine()
         }
     }
@@ -189,7 +176,7 @@ final class Recorder {
         do {
             url = try processedTake()
         } catch {
-            errorMessage = "エフェクトをかけられませんでした。"
+            errorMessage = String(localized: "エフェクトをかけられませんでした。")
             return
         }
         do {
@@ -198,11 +185,10 @@ final class Recorder {
             previewPlayer = player
             player.play()
         } catch {
-            errorMessage = "プレビューの再生に失敗しました。"
+            errorMessage = String(localized: "プレビューの再生に失敗しました。")
         }
     }
 
-    /// The take with `effect` applied, rendered on demand.
     private func processedTake() throws -> URL {
         guard effect != .none else { return tempURL }
         if renderedEffect != effect {
@@ -213,9 +199,6 @@ final class Recorder {
         return effectURL
     }
 
-    /// Moves the temp recording into Documents under a filesystem-safe unique
-    /// name and returns the storage key to persist. Throws on I/O failure so
-    /// the caller can surface the error (the old code swallowed it).
     func commitRecording() throws -> String {
         let key = "\(UUID().uuidString).wav"
         let destination = URL.documentsDirectory.appending(path: key)
@@ -249,8 +232,6 @@ final class Recorder {
         engine.inputNode.removeTap(onBus: 0)
     }
 
-    /// Downsamples an input buffer to a few peak-amplitude values and appends
-    /// them to the rolling waveform on the main actor.
     private func process(buffer: AVAudioPCMBuffer) {
         guard let channel = buffer.floatChannelData?[0] else { return }
         let frameLength = Int(buffer.frameLength)

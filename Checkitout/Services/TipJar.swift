@@ -1,8 +1,3 @@
-//
-//  TipJar.swift
-//  Checkitout
-//
-
 import Foundation
 import Observation
 import StoreKit

@@ -1,10 +1,3 @@
-//
-//  PadGridView.swift
-//  Checkitout
-//
-//  The 4x4 pad grid.
-//
-
 import SwiftUI
 import SwiftData
 import UIKit.UIGestureRecognizerSubclass
@@ -58,7 +51,16 @@ struct PadButton: View {
                     .buttonStyle(PadButtonStyle(pad: pad))
             }
         }
+        // 音のないパッドは中身が空で名前が無くなるので、位置を名前にして音は値にする
+        .accessibilityLabel(Text("パッド \(pad.slot + 1)"))
+        .accessibilityValue(assignedName.map { Text(verbatim: $0) } ?? Text("未割り当て"))
+        .accessibilityInputLabels(inputLabels)
         .accessibilityIdentifier("pad-\(pad.slot)")
+    }
+
+    /// 音声コントロールで「パッド 3 をタップ」とも音の名前でも押せるようにする
+    private var inputLabels: [Text] {
+        [Text("パッド \(pad.slot + 1)")] + (assignedName.map { [Text(verbatim: $0)] } ?? [])
     }
 }
 
@@ -71,10 +73,13 @@ private struct PadLabel: View {
             .overlay {
                 if let assignedName {
                     Text(assignedName)
-                        .font(.brand(11))
+                        .font(.brand(15, relativeTo: .subheadline))
+                        // パッドの大きさは文字で変わらないので、長い名前や大きな文字では 1 行のまま縮めて収める
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
                         .foregroundStyle(.white)
-                        .padding(4)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                        .padding(6)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 }
             }
     }

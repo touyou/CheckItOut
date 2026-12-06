@@ -1,18 +1,13 @@
+// Runs the app's intents and queries through AppIntentsTesting, the way Siri
+// and Shortcuts reach them. Needs a live app process, hence a UI test bundle.
 //
-//  SoundIntentsTests.swift
-//  CheckitoutUITests
+// The app is launched on the screenshot fixture's in-memory board (see
+// `ScreenshotFixture`): a fixed set of sounds, nothing written to the
+// simulator's real store, and a record panel that never asks for the mic.
+// Each test relaunches, so every one starts from that same board.
 //
-//  Runs the app's intents and queries through AppIntentsTesting, the way Siri
-//  and Shortcuts reach them. Needs a live app process, hence a UI test bundle.
-//
-//  The app is launched on the screenshot fixture's in-memory board (see
-//  `ScreenshotFixture`): a fixed set of sounds, nothing written to the
-//  simulator's real store, and a record panel that never asks for the mic.
-//  Each test relaunches, so every one starts from that same board.
-//
-//  Not covered here: `DeleteSoundIntent` asks for confirmation, which nothing
-//  in a test can answer; its non-asking twin `DeleteSoundNowIntent` is.
-//
+// Not covered here: `DeleteSoundIntent` asks for confirmation, which nothing
+// in a test can answer; its non-asking twin `DeleteSoundNowIntent` is.
 
 import AppIntentsTesting
 import XCTest
@@ -31,7 +26,8 @@ final class SoundIntentsTests: XCTestCase {
     @MainActor override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture"]
+        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture",
+                               "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         app.launch()
         definitions = IntentDefinitions(bundleIdentifier: "com.dev.touyou.Checkitout")
         try await waitForMetadata()

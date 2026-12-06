@@ -1,11 +1,6 @@
-//
-//  SoundPlaybackService.swift
-//  Checkitout
-//
-//  One-shot playback for intents. Unlike `PadPlayerEngine` it waits for the
-//  sound to finish, so the intent's run (and Siri's UI) lasts as long as
-//  the sound.
-//
+// One-shot playback for intents. Unlike `PadPlayerEngine` it waits for the
+// sound to finish, so the intent's run (and Siri's UI) lasts as long as
+// the sound.
 
 import AVFoundation
 import Foundation

@@ -1,11 +1,6 @@
-//
-//  SoundLibraryService.swift
-//  Checkitout
-//
-//  Assigning and deleting sounds. The edit-mode pads, the delete alert and the
-//  intents all go through here, so Siri and the screen change the board the
-//  same way.
-//
+// Assigning and deleting sounds. The edit-mode pads, the delete alert and the
+// intents all go through here, so Siri and the screen change the board the
+// same way.
 
 import Foundation
 import Observation

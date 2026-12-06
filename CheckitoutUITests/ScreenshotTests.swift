@@ -1,12 +1,7 @@
-//
-//  ScreenshotTests.swift
-//  CheckitoutUITests
-//
-//  Captures the App Store submission screenshots. Not a behaviour test: it
-//  drives the app to each screen and attaches an image.
-//  `scripts/capture_screenshots.sh` runs it per destination and locale and
-//  extracts the attachments.
-//
+// Captures the App Store submission screenshots. Not a behaviour test: it
+// drives the app to each screen and attaches an image.
+// `scripts/capture_screenshots.sh` runs it per destination and locale and
+// extracts the attachments.
 
 import XCTest
 
@@ -28,9 +23,9 @@ final class ScreenshotTests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        // An unfolded Duo is shot in landscape; the capture script's clockwise
-        // 90° turn assumes landscapeLeft.
-        XCUIDevice.shared.orientation = isDuoOpen ? .landscapeLeft : .portrait
+        // Portrait on every device: on an unfolded Duo, portrait already puts the
+        // inner screen in landscape, and landscapeLeft would turn it to portrait.
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = launchArguments
         app.launch()
@@ -41,27 +36,13 @@ final class ScreenshotTests: XCTestCase {
         app = nil
     }
 
-    // MARK: - Capture
-
-    /// The screen to capture: `XCUIScreen.main`, except on an unfolded iPhone Duo.
-    ///
-    /// The Duo has an outer and an inner screen, and `XCUIScreen.main` stays the
-    /// outer one even when the device is open. Unfolded, take the screen with the
-    /// most pixels (the inner one). Its framebuffer is still portrait-shaped; the
-    /// capture script turns it to landscape and fixes the size.
-    private func screenToCapture() -> XCUIScreen {
-        guard isDuoOpen else { return XCUIScreen.main }
-        func pixels(_ screen: XCUIScreen) -> CGFloat {
-            let size = screen.screenshot().image.size
-            return size.width * size.height
-        }
-        return XCUIScreen.screens.max { pixels($0) < pixels($1) } ?? XCUIScreen.main
+    // MARn.main
     }
 
     /// Attaches the device's framebuffer (exactly the pixel size App Store
     /// Connect asks for) under a name the extraction script can order by.
     private func capture(_ name: String) {
-        let screenshot = screenToCapture().screenshot()
+        let screenshot = XCUIScreen.main.screenshot()
         // In landscape the framebuffer is still portrait-shaped and the
         // orientation lives only in the image's metadata, which the PNG of
         // `XCTAttachment(screenshot:)` drops — the shot would come out
@@ -93,14 +74,16 @@ final class ScreenshotTests: XCTestCase {
         // 1. The board in play mode, pads filled by the fixture.
         let modePicker = app.segmentedControls["modePicker"]
         XCTAssertTrue(modePicker.waitForExistence(timeout: 30), "Main screen should show the mode picker")
-        XCTAssertTrue(app.staticTexts["バスドラ"].firstMatch.waitForExistence(timeout: 10),
+        // パッドの音の名前は VoiceOver の値として出る（名前は「パッド n」）
+        let seededPad = app.buttons.matching(NSPredicate(format: "value IN %@", ["バスドラ", "Kick"])).firstMatch
+        XCTAssertTrue(seededPad.waitForExistence(timeout: 10),
                       "Screenshot fixture should have seeded the sounds")
         settle()
         capture("01-play")
 
         // 2. Edit mode, with an unassigned sound picked and ready to drop on a pad.
-        modePicker.buttons["編集"].tap()
-        let row = app.collectionViews["soundList"].staticTexts["笑い声"]
+        modePicker.buttons.element(boundBy: 1).tap()
+        let row = app.collectionViews["soundList"].staticTexts.matching(NSPredicate(format: "label IN %@", ["笑い声", "Laugh"])).firstMatch
         if !row.isHittable {
             app.collectionViews["soundList"].swipeUp()
         }
@@ -108,7 +91,7 @@ final class ScreenshotTests: XCTestCase {
         row.tap()
         settle()
         capture("02-edit")
-        modePicker.buttons["再生"].tap()
+        modePicker.buttons.element(boundBy: 0).tap()
         // Scroll the list back to the top so the next shots start from the
         // first sounds again.
         app.collectionViews["soundList"].swipeDown()
@@ -120,7 +103,7 @@ final class ScreenshotTests: XCTestCase {
                       "Record button should open the recording panel")
         settle()
         capture("03-record")
-        app.buttons["閉じる"].firstMatch.tap()
+        app.buttons["closeRecordPanel"].tap()
         XCTAssertTrue(modePicker.waitForExistence(timeout: 10), "Recording panel should dismiss")
 
         // 4. Landscape, where the pads and the list sit side by side.
