@@ -1,8 +1,3 @@
-//
-//  TipJarSection.swift
-//  Checkitout
-//
-
 import StoreKit
 import SwiftUI
 

@@ -1,11 +1,3 @@
-//
-//  ContentView.swift
-//  Checkitout
-//
-//  The single-screen soundboard: picks the layout for the window shape and
-//  owns the playback, recording, and editing actions.
-//
-
 import SwiftUI
 import SwiftData
 import AppIntents
@@ -230,7 +222,6 @@ struct ContentView: View {
 }
 
 extension View {
-    /// Shows `message` as an alert while `isActive`, clearing it on dismiss.
     fileprivate func errorAlert(_ message: Binding<String?>, isActive: Bool) -> some View {
         alert("エラー", isPresented: Binding(get: { isActive && message.wrappedValue != nil },
                                            set: { if !$0 { message.wrappedValue = nil } })) {

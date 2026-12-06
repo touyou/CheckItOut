@@ -1,10 +1,3 @@
-//
-//  SoundListView.swift
-//  Checkitout
-//
-//  The list of recorded and bundled sounds.
-//
-
 import SwiftUI
 import SwiftData
 

@@ -1,11 +1,6 @@
-//
-//  CheckitoutShortcuts.swift
-//  Checkitout
-//
-//  Siri / Spotlight phrases. Must stay in the app target: a provider declared
-//  in a package is silently dropped from the app's App Intents metadata.
-//  Japanese phrases live in AppShortcuts.xcstrings.
-//
+// Siri / Spotlight phrases. Must stay in the app target: a provider declared
+// in a package is silently dropped from the app's App Intents metadata.
+// Japanese phrases live in AppShortcuts.xcstrings.
 
 import AppIntents
 

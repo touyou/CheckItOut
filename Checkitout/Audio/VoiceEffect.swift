@@ -1,10 +1,5 @@
-//
-//  VoiceEffect.swift
-//  Checkitout
-//
-//  Effects for a fresh recording. They are rendered into the saved file, so
-//  pad playback keeps using plain AVAudioPlayer and its tap latency.
-//
+// Effects for a fresh recording. They are rendered into the saved file, so
+// pad playback keeps using plain AVAudioPlayer and its tap latency.
 
 import AVFoundation
 import SwiftUI
@@ -97,7 +92,6 @@ enum VoiceEffectRenderer {
         case renderFailed
     }
 
-    /// Renders `source` through `effect` into a 16-bit stereo WAV at `destination`.
     static func render(_ effect: VoiceEffect, from source: URL, to destination: URL) throws {
         let file = try AVAudioFile(forReading: source)
         guard file.length > 0 else { throw RenderError.renderFailed }

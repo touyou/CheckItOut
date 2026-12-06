@@ -1,11 +1,3 @@
-//
-//  RecordPanelView.swift
-//  Checkitout
-//
-//  The recording panel: live waveform, transport controls, title field, and
-//  save. Presented as a sheet while in record mode.
-//
-
 import SwiftUI
 
 struct RecordPanelView: View {
@@ -214,8 +206,6 @@ struct TransportButton: View {
 
 // MARK: - Waveform
 
-/// Renders the rolling amplitude samples as a centered, mirrored waveform,
-/// reproducing the look of the previous EZAudioPlot.
 struct WaveformView: View {
     let samples: [Float]
 

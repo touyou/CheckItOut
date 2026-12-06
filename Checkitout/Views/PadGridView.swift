@@ -1,10 +1,3 @@
-//
-//  PadGridView.swift
-//  Checkitout
-//
-//  The 4x4 pad grid.
-//
-
 import SwiftUI
 import SwiftData
 import UIKit.UIGestureRecognizerSubclass

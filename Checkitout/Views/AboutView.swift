@@ -1,10 +1,5 @@
-//
-//  AboutView.swift
-//  Checkitout
-//
-//  The 「チェケラについて」 sheet: version, feedback and legal links. The app has a single
-//  setting (in the gear menu), so this is opened from that menu instead of a settings screen.
-//
+// The 「チェケラについて」 sheet: version, feedback and legal links. The app has a single
+// setting (in the gear menu), so this is opened from that menu instead of a settings screen.
 
 import SwiftUI
 
