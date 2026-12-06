@@ -26,6 +26,8 @@ struct SoundListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        // The grouped list's default top inset left an empty band above the first row.
+        .contentMargins(.top, 8, for: .scrollContent)
         .accessibilityIdentifier("soundList")
         .environment(\.editMode, .constant(mode == .edit ? .active : .inactive))
         .glassEffect(.regular, in: .rect(cornerRadius: 16))
