@@ -18,7 +18,7 @@ struct AboutView: View {
                     AboutLinkRow(title: "機能要望・不具合報告", systemImage: "envelope", destination: AppLinks.support)
                     ShareLink(
                         item: AppLinks.appStore,
-                        subject: Text(verbatim: "チェケラ"),
+                        subject: Text("チェケラ"),
                         message: Text("ぼくらを鳴らしてみない？ 好きな音をボタンにして鳴らせるサウンドボード「チェケラ」だよ。")
                     ) {
                         Label("アプリを共有", systemImage: "square.and.arrow.up")
@@ -69,7 +69,7 @@ private struct AboutHeader: View {
                 .frame(width: 64, height: 64)
                 .clipShape(.rect(cornerRadius: 14, style: .continuous))
                 .accessibilityHidden(true)
-            Text(verbatim: "チェケラ")
+            Text("チェケラ")
                 .font(.brand(24))
             Text("バージョン \(AppLinks.version)")
                 .font(.subheadline)

@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CheckItOut records your voice and other sounds so you can put them on the soundboard’s pads. For example, shout “Check it out!” and put it on a pad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの声や掛け声を録音し、サウンドボードのボタンとして登録するために使用します。例：「Check It Out！」と叫んだ音声を録音して、ボタンに割り当てることができます。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

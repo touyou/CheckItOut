@@ -7,7 +7,7 @@
       "localizations": {
         "en": {
           "stringSet": {
-            "state": "new",
+            "state": "translated",
             "values": [
               "Play ${sound} in ${applicationName}",
               "Play ${sound} with ${applicationName}",
@@ -34,7 +34,7 @@
       "localizations": {
         "en": {
           "stringSet": {
-            "state": "new",
+            "state": "translated",
             "values": [
               "Record a sound in ${applicationName}",
               "Start recording in ${applicationName}"

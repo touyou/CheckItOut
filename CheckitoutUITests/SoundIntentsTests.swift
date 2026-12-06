@@ -26,7 +26,8 @@ final class SoundIntentsTests: XCTestCase {
     @MainActor override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture"]
+        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture",
+                               "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         app.launch()
         definitions = IntentDefinitions(bundleIdentifier: "com.dev.touyou.Checkitout")
         try await waitForMetadata()

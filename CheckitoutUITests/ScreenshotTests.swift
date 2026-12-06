@@ -89,15 +89,15 @@ final class ScreenshotTests: XCTestCase {
         let modePicker = app.segmentedControls["modePicker"]
         XCTAssertTrue(modePicker.waitForExistence(timeout: 30), "Main screen should show the mode picker")
         // パッドの音の名前は VoiceOver の値として出る（名前は「パッド n」）
-        let seededPad = app.buttons.matching(NSPredicate(format: "value == %@", "バスドラ")).firstMatch
+        let seededPad = app.buttons.matching(NSPredicate(format: "value IN %@", ["バスドラ", "Kick"])).firstMatch
         XCTAssertTrue(seededPad.waitForExistence(timeout: 10),
                       "Screenshot fixture should have seeded the sounds")
         settle()
         capture("01-play")
 
         // 2. Edit mode, with an unassigned sound picked and ready to drop on a pad.
-        modePicker.buttons["編集"].tap()
-        let row = app.collectionViews["soundList"].staticTexts["笑い声"]
+        modePicker.buttons.element(boundBy: 1).tap()
+        let row = app.collectionViews["soundList"].staticTexts.matching(NSPredicate(format: "label IN %@", ["笑い声", "Laugh"])).firstMatch
         if !row.isHittable {
             app.collectionViews["soundList"].swipeUp()
         }
@@ -105,7 +105,7 @@ final class ScreenshotTests: XCTestCase {
         row.tap()
         settle()
         capture("02-edit")
-        modePicker.buttons["再生"].tap()
+        modePicker.buttons.element(boundBy: 0).tap()
         // Scroll the list back to the top so the next shots start from the
         // first sounds again.
         app.collectionViews["soundList"].swipeDown()
@@ -117,7 +117,7 @@ final class ScreenshotTests: XCTestCase {
                       "Record button should open the recording panel")
         settle()
         capture("03-record")
-        app.buttons["閉じる"].firstMatch.tap()
+        app.buttons["closeRecordPanel"].tap()
         XCTAssertTrue(modePicker.waitForExistence(timeout: 10), "Recording panel should dismiss")
 
         // 4. Landscape, where the pads and the list sit side by side.

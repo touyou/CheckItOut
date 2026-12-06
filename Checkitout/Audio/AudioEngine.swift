@@ -158,7 +158,7 @@ final class Recorder {
             recorder.record()
             isRecording = true
         } catch {
-            errorMessage = "録音の開始に失敗しました。マイクの使用を許可しているか確認してください。"
+            errorMessage = String(localized: "録音の開始に失敗しました。マイクの使用を許可しているか確認してください。")
             teardownEngine()
         }
     }
@@ -176,7 +176,7 @@ final class Recorder {
         do {
             url = try processedTake()
         } catch {
-            errorMessage = "エフェクトをかけられませんでした。"
+            errorMessage = String(localized: "エフェクトをかけられませんでした。")
             return
         }
         do {
@@ -185,7 +185,7 @@ final class Recorder {
             previewPlayer = player
             player.play()
         } catch {
-            errorMessage = "プレビューの再生に失敗しました。"
+            errorMessage = String(localized: "プレビューの再生に失敗しました。")
         }
     }
 

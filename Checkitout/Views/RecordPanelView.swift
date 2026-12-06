@@ -52,6 +52,7 @@ struct RecordPanelView: View {
                     Button("閉じる", systemImage: "xmark", role: .close) {
                         onClose()
                     }
+                    .accessibilityIdentifier("closeRecordPanel")
                 }
                 ToolbarItem(placement: savePlacement) {
                     Button("保存", systemImage: "square.and.arrow.down", role: .confirm) {
