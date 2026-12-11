@@ -19,7 +19,7 @@ struct RecordPanelView: View {
                     .accessibilityIdentifier("waveform")
 
                 TextField("名前", text: $title)
-                    .font(.brand(16))
+                    .font(.brand(16, relativeTo: .body))
                     .textFieldStyle(.roundedBorder)
                     .focused($titleFocused)
                     .submitLabel(.done)
@@ -115,7 +115,7 @@ private struct EffectPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("エフェクト")
-                .font(.brand(13))
+                .font(.brand(13, relativeTo: .footnote))
                 .foregroundStyle(.secondary)
             ScrollView(.horizontal) {
                 GlassEffectContainer(spacing: 8) {
@@ -166,7 +166,7 @@ private struct EffectButton: View {
     var body: some View {
         Button(action: action) {
             Label(effect.title, systemImage: effect.symbol)
-                .font(.brand(14))
+                .font(.brand(14, relativeTo: .subheadline))
                 .lineLimit(1)
         }
         .buttonStyle(.glass)
@@ -197,7 +197,7 @@ struct TransportButton: View {
     private var button: some View {
         Button(action: action) {
             Label(label, systemImage: symbol)
-                .font(.brand(14))
+                .font(.brand(14, relativeTo: .subheadline))
                 .lineLimit(1)
         }
         .tint(tint)

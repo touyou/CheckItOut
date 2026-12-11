@@ -70,7 +70,7 @@ private struct AboutHeader: View {
                 .clipShape(.rect(cornerRadius: 14, style: .continuous))
                 .accessibilityHidden(true)
             Text("チェケラ")
-                .font(.brand(24))
+                .font(.brand(24, relativeTo: .title2))
             Text("バージョン \(AppLinks.version)")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

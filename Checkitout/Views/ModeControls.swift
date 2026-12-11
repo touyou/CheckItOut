@@ -36,7 +36,7 @@ struct ModeControls: View {
             // 録音 opens a modal panel → kept as a distinct action button.
             Button("録音") { onSelect(.record) }
                 .accessibilityIdentifier("recordButton")
-                .font(.brand(15))
+                .font(.brand(15, relativeTo: .subheadline))
                 .buttonStyle(.glass)
                 .tint(.red)
 
@@ -50,13 +50,13 @@ struct ModeControls: View {
                 Divider()
                 Button("チェケラについて", systemImage: "info.circle") { showsAbout = true }
             } label: {
-                Image(systemName: "gearshape")
+                Label("設定", systemImage: "gearshape")
+                    .labelStyle(.iconOnly)
             }
-            .accessibilityLabel("設定")
             .accessibilityIdentifier("settingsMenu")
             .buttonStyle(.glass)
             .sheet(isPresented: $showsAbout) { AboutView() }
         }
-        .frame(height: 44)
+        .frame(minHeight: 44)
     }
 }
