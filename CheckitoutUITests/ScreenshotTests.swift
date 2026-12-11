@@ -36,8 +36,7 @@ final class ScreenshotTests: XCTestCase {
         app = nil
     }
 
-    // MARn.main
-    }
+    // MARK: - Capture
 
     /// Attaches the device's framebuffer (exactly the pixel size App Store
     /// Connect asks for) under a name the extraction script can order by.
