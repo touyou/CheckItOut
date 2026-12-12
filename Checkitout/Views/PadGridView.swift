@@ -51,6 +51,14 @@ struct PadButton: View {
                     .buttonStyle(PadButtonStyle(pad: pad))
             }
         }
+        // パッドの名前は縮めて収めているので、大きな文字の設定では長押しで拡大して読めるようにする
+        .accessibilityShowsLargeContentViewer {
+            if let assignedName {
+                Text(verbatim: assignedName)
+            } else {
+                Text("未割り当て")
+            }
+        }
         // 音のないパッドは中身が空で名前が無くなるので、位置を名前にして音は値にする
         .accessibilityLabel(Text("パッド \(pad.slot + 1)"))
         .accessibilityValue(assignedName.map { Text(verbatim: $0) } ?? Text("未割り当て"))
