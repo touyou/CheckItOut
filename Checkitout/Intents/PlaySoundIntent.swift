@@ -19,7 +19,7 @@ struct PlaySoundIntent: AppIntent {
         Summary("\(\.$sound)を鳴らす")
     }
 
-    @Parameter(title: "サウンド")
+    @Parameter(title: "サウンド", description: "鳴らすサウンド。パッドに並んでいる音か、録音した音の名前")
     var sound: SoundEntity
 
     @Dependency private var library: SoundLibraryService

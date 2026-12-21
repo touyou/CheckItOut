@@ -19,7 +19,7 @@ struct AssignSoundToPadIntent: AppIntent {
         Summary("\(\.$sound)をパッド\(\.$pad)に割り当てる")
     }
 
-    @Parameter(title: "サウンド")
+    @Parameter(title: "サウンド", description: "パッドに置くサウンド")
     var sound: SoundEntity
 
     @Parameter(title: "パッド", description: "1 から 16 のパッドの番号（左上が 1）", inclusiveRange: (1, 16))
@@ -50,7 +50,7 @@ struct DeleteSoundIntent: DeleteIntent {
         Summary("\(\.$entities)を削除")
     }
 
-    @Parameter(title: "サウンド")
+    @Parameter(title: "サウンド", description: "削除するサウンド。1 つ以上")
     var entities: [SoundEntity]
 
     @Dependency private var library: SoundLibraryService
