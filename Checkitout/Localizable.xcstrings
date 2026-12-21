@@ -813,6 +813,24 @@
         }
       }
     },
+    "パッドに置くサウンド" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound to put on the pad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッドに置くサウンド"
+          }
+        }
+      }
+    },
     "パッドの番号は 1 から 16 で指定してください。" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -1005,6 +1023,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "削除"
+          }
+        }
+      }
+    },
+    "削除するサウンド。1 つ以上" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sounds to delete, one or more."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除するサウンド。1 つ以上"
           }
         }
       }
@@ -1451,6 +1487,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "高い声"
+          }
+        }
+      }
+    },
+    "鳴らすサウンド。パッドに並んでいる音か、録音した音の名前" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound to play: one on the pads, or a recording, by name."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鳴らすサウンド。パッドに並んでいる音か、録音した音の名前"
           }
         }
       }
