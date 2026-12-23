@@ -84,30 +84,7 @@ struct WhatsNewSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: 32) {
-                    VStack(spacing: 12) {
-                        Text("チェケラ の新機能")
-                            .font(.largeTitle.bold())
-                            .multilineTextAlignment(.center)
-                        Text("バージョン \(release.version)")
-                            .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                        Text(release.greeting)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    VStack(alignment: .leading, spacing: 24) {
-                        ForEach(release.items) { item in
-                            WhatsNewRow(item: item)
-                        }
-                    }
-                }
-                .padding(.horizontal, 32)
-                .padding(.top, 48)
-                .padding(.bottom, 24)
-                .frame(maxWidth: 560)
-                .frame(maxWidth: .infinity)
+                WhatsNewContent(release: release)
             }
             Button {
                 dismiss()
@@ -122,6 +99,37 @@ struct WhatsNewSheet: View {
             .padding(.horizontal, 32)
             .padding(.bottom, 24)
         }
+    }
+}
+
+private struct WhatsNewContent: View {
+    let release: WhatsNew.Release
+
+    var body: some View {
+        VStack(spacing: 32) {
+            VStack(spacing: 12) {
+                Text("チェケラ の新機能")
+                    .font(.largeTitle.bold())
+                    .multilineTextAlignment(.center)
+                Text("バージョン \(release.version)")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                Text(release.greeting)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            VStack(alignment: .leading, spacing: 24) {
+                ForEach(release.items) { item in
+                    WhatsNewRow(item: item)
+                }
+            }
+        }
+        .padding(.horizontal, 32)
+        .padding(.top, 48)
+        .padding(.bottom, 24)
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -149,12 +157,10 @@ private struct WhatsNewRow: View {
 }
 
 struct WhatsNewHistoryView: View {
-    @State private var selection: WhatsNew.Release?
-
     var body: some View {
         List(WhatsNew.releases) { release in
-            Button {
-                selection = release
+            NavigationLink {
+                WhatsNewReleaseView(release: release)
             } label: {
                 WhatsNewHistoryRow(release: release)
             }
@@ -163,9 +169,20 @@ struct WhatsNewHistoryView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
-        .sheet(item: $selection) { release in
-            WhatsNewSheet(release: release)
+    }
+}
+
+private struct WhatsNewReleaseView: View {
+    let release: WhatsNew.Release
+
+    var body: some View {
+        ScrollView {
+            WhatsNewContent(release: release)
         }
+        .navigationTitle(Text("バージョン \(release.version)"))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
     }
 }
 
