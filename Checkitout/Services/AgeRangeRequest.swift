@@ -31,8 +31,9 @@ private struct AgeRangeRequest: ViewModifier {
     }
 
     private func isRequestRequired() async -> Bool {
-        guard #available(iOS 26.4, *) else { return false }
+        guard #available(iOS 26.2, *) else { return false }
         if (try? await AgeRangeService.shared.isEligibleForAgeFeatures) == true { return true }
+        guard #available(iOS 26.4, *) else { return false }
         let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures
         return features?.contains(.declaredAgeRangeRequired) == true
     }
