@@ -22,10 +22,11 @@ private struct AgeRangeRequest: ViewModifier {
         do {
             _ = try await requestAgeRange(ageGates: 13, 16, 18)
             isRequested = true
-        } catch AgeRangeService.Error.declinedOnboarding {
-            isRequested = true
         } catch {
-            // 通信できないときなど。次の起動でたずね直す
+            // 案内を断られたら、もうたずねない。通信できないときなどは次の起動でたずね直す
+            if #available(iOS 27.0, *), case AgeRangeService.Error.declinedOnboarding = error {
+                isRequested = true
+            }
         }
     }
 
