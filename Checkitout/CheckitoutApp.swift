@@ -58,6 +58,7 @@ struct CheckitoutApp: App {
             ContentView()
                 .environment(library)
                 .whatsNewOnUpdate()
+                .requestsAgeRangeWhereRequired()
         }
         .modelContainer(container)
     }
