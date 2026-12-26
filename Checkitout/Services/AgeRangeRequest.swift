@@ -11,30 +11,13 @@ extension View {
 
 private struct AgeRangeRequest: ViewModifier {
     @Environment(\.requestAgeRange) private var requestAgeRange
-    @AppStorage("ageRangeRequested") private var isRequested = false
 
     func body(content: Content) -> some View {
-        content.task { await requestIfRequired() }
-    }
-
-    private func requestIfRequired() async {
-        guard !isRequested, await isRequestRequired() else { return }
-        do {
-            _ = try await requestAgeRange(ageGates: 13, 16, 18)
-            isRequested = true
-        } catch {
-            // 案内を断られたら、もうたずねない。通信できないときなどは次の起動でたずね直す
-            if #available(iOS 27.0, *), case AgeRangeService.Error.declinedOnboarding = error {
-                isRequested = true
-            }
+        content.task {
+            guard #available(iOS 26.4, *),
+                  let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures,
+                  features.contains(.declaredAgeRangeRequired) else { return }
+            _ = try? await requestAgeRange(ageGates: 18)
         }
-    }
-
-    private func isRequestRequired() async -> Bool {
-        guard #available(iOS 26.2, *) else { return false }
-        if (try? await AgeRangeService.shared.isEligibleForAgeFeatures) == true { return true }
-        guard #available(iOS 26.4, *) else { return false }
-        let features = try? await AgeRangeService.shared.requiredRegulatoryFeatures
-        return features?.contains(.declaredAgeRangeRequired) == true
     }
 }
