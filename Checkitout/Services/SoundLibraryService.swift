@@ -30,13 +30,20 @@ final class SoundLibraryService {
     }
 
     /// Adds the file behind `storageKey` as a new sound, last in the list and on no pad.
+    /// The file is deleted if that fails, since nothing in the list would point to it.
     @discardableResult
     func add(storageKey: String, named name: String) throws -> SoundData {
-        let last = try context.fetch(FetchDescriptor<SoundData>()).map(\.sortIndex).max() ?? 0
-        let sound = SoundData(storageKey: storageKey, isBundle: false, displayName: name, sortIndex: last + 1)
-        context.insert(sound)
-        try context.save()
-        return sound
+        do {
+            let last = try context.fetch(FetchDescriptor<SoundData>()).map(\.sortIndex).max() ?? 0
+            let sound = SoundData(storageKey: storageKey, isBundle: false, displayName: name, sortIndex: last + 1)
+            context.insert(sound)
+            try context.save()
+            return sound
+        } catch {
+            context.rollback()
+            try? FileManager.default.removeItem(at: SoundData.recordingURL(storageKey: storageKey))
+            throw error
+        }
     }
 
     /// Imports files picked on screen, each named after its file.

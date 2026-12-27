@@ -43,7 +43,8 @@ struct SoundEntity: AppEntity {
 extension SoundEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType: .wav) { (sound: SoundEntity) in
-            try SentTransferredFile(sound.makeNamedCopy())
+            // The copy is made for this one export, so the receiver may take it as is.
+            try SentTransferredFile(sound.makeNamedCopy(), allowAccessingOriginalFile: true)
         }
         .exportingCondition { $0.isRecording }
     }
@@ -54,7 +55,10 @@ extension SoundEntity: Transferable {
     private func makeNamedCopy() throws -> URL {
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let copy = folder.appending(path: "\(name.replacing("/", with: "-").prefix(60)).wav")
+        // File names are limited in bytes, and one emoji can take 25 of them.
+        var title = name.replacing("/", with: "-")
+        while title.utf8.count > 200 { title.removeLast() }
+        let copy = folder.appending(path: "\(title).wav")
         try FileManager.default.copyItem(at: SoundData.recordingURL(storageKey: id), to: copy)
         return copy
     }
