@@ -130,7 +130,7 @@ struct ImportSoundIntent: AppIntent {
             throw SoundLibraryError.unreadableFile(file.filename)
         }
         let name = URL(filePath: file.filename).deletingPathExtension().lastPathComponent
-        let sound = SoundEntity(try library.add(storageKey: key, named: name))
+        let sound = SoundEntity(try library.addImported(storageKey: key, named: name))
         return .result(value: sound, dialog: "\(sound.name)を取り込みました。")
     }
 }

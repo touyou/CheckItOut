@@ -30,7 +30,7 @@ final class SoundLibraryService {
     }
 
     /// Adds the file behind `storageKey` as a new sound, last in the list and on no pad.
-    /// The file is deleted if that fails, since nothing in the list would point to it.
+    /// The file stays if that fails: for a recording it is the only copy.
     @discardableResult
     func add(storageKey: String, named name: String) throws -> SoundData {
         do {
@@ -41,6 +41,17 @@ final class SoundLibraryService {
             return sound
         } catch {
             context.rollback()
+            throw error
+        }
+    }
+
+    /// Same as `add`, for a file made by `SoundFileImporter`. That one is deleted if
+    /// adding fails, since the person still has the original.
+    @discardableResult
+    func addImported(storageKey: String, named name: String) throws -> SoundData {
+        do {
+            return try add(storageKey: storageKey, named: name)
+        } catch {
             try? FileManager.default.removeItem(at: SoundData.recordingURL(storageKey: storageKey))
             throw error
         }
@@ -53,7 +64,7 @@ final class SoundLibraryService {
             do {
                 // Decoding a long file takes a while, so keep it off the main thread.
                 let key = try await Task.detached { try SoundFileImporter.importFile(at: file) }.value
-                try add(storageKey: key, named: file.deletingPathExtension().lastPathComponent)
+                try addImported(storageKey: key, named: file.deletingPathExtension().lastPathComponent)
             } catch {
                 failed.append(file.lastPathComponent)
             }
