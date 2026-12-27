@@ -4,6 +4,7 @@
 // Every intent here writes to the store, so each is pinned to the app process.
 
 import AppIntents
+import UniformTypeIdentifiers
 
 struct AssignSoundToPadIntent: AppIntent {
     static let title: LocalizedStringResource = "サウンドをパッドに割り当てる"
@@ -96,6 +97,41 @@ struct DeleteSoundNowIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         try library.delete(library.sound(storageKey: sound.id))
         return .result()
+    }
+}
+
+struct ImportSoundIntent: AppIntent {
+    static let title: LocalizedStringResource = "サウンドを取り込む"
+    static let description = IntentDescription("音声ファイルを、新しいサウンドとして足します。", searchKeywords: ["取り込み", "音声ファイル", "新しい音"])
+    static let supportedModes: IntentModes = .background
+    @available(iOS 27.0, *)
+    static var allowedExecutionTargets: IntentExecutionTargets { [.main] }
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$file)を取り込む")
+    }
+
+    @Parameter(title: "ファイル", description: "取り込む音声ファイル", supportedContentTypes: [.audio],
+               inputConnectionBehavior: .connectToPreviousIntentResult)
+    var file: IntentFile
+
+    @Dependency private var library: SoundLibraryService
+
+    init() {}
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<SoundEntity> & ProvidesDialog {
+        let key: String
+        do {
+            key = try await file.withFile(contentType: file.type ?? .audio) { url, _ in
+                try SoundFileImporter.importFile(at: url)
+            }
+        } catch {
+            throw SoundLibraryError.unreadableFile(file.filename)
+        }
+        let name = URL(filePath: file.filename).deletingPathExtension().lastPathComponent
+        let sound = SoundEntity(try library.add(storageKey: key, named: name))
+        return .result(value: sound, dialog: "\(sound.name)を取り込みました。")
     }
 }
 

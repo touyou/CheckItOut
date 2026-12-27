@@ -95,6 +95,11 @@ struct ContentView: View {
             errorMessage = message
             recorder.errorMessage = nil
         }
+        .onChange(of: library.errorMessage) { _, message in
+            guard let message else { return }
+            errorMessage = message
+            library.errorMessage = nil
+        }
         .onChange(of: library.isRecordingRequested, initial: true) { _, requested in
             guard requested else { return }
             library.isRecordingRequested = false
@@ -197,12 +202,7 @@ struct ContentView: View {
         }
         do {
             let key = try recorder.commitRecording()
-            let sound = SoundData(storageKey: key,
-                                  isBundle: false,
-                                  displayName: trimmed,
-                                  sortIndex: (sounds.map(\.sortIndex).max() ?? 0) + 1)
-            context.insert(sound)
-            try context.save()
+            try library.add(storageKey: key, named: trimmed)
             // Closing the panel is the confirmation: the new sound shows up
             // in the list behind it.
             saveCount += 1

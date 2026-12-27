@@ -19,6 +19,24 @@
         }
       }
     },
+    "${file}を取り込む" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import ${file}"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${file}を取り込む"
+          }
+        }
+      }
+    },
     "${sound}をパッド${pad}に割り当てる" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -129,6 +147,24 @@
         }
       }
     },
+    "%@を取り込みました。" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imported %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を取り込みました。"
+          }
+        }
+      }
+    },
     "1 から 16 のパッドの番号（左上が 1）" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -197,6 +233,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」の音声ファイルが見つかりません。"
+          }
+        }
+      }
+    },
+    "「%@」を取り込めませんでした。音声ファイルとして開けるか確認してください。" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t import “%@”. Check that it opens as an audio file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」を取り込めませんでした。音声ファイルとして開けるか確認してください。"
           }
         }
       }
@@ -577,6 +631,24 @@
         }
       }
     },
+    "サウンドを取り込む" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Sound"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドを取り込む"
+          }
+        }
+      }
+    },
     "サウンドを鳴らす" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -849,6 +921,40 @@
         }
       }
     },
+    "ファイル" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル"
+          }
+        }
+      }
+    },
+    "ファイルから取り込む" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from Files"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルから取り込む"
+          }
+        }
+      }
+    },
     "フィードバック" : {
       "localizations" : {
         "en" : {
@@ -1059,6 +1165,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "割り当て"
+          }
+        }
+      }
+    },
+    "取り込み" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り込み"
+          }
+        }
+      }
+    },
+    "取り込む音声ファイル" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The audio file to import."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り込む音声ファイル"
           }
         }
       }
@@ -1275,6 +1417,24 @@
         }
       }
     },
+    "自分で足した音" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added by You"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で足した音"
+          }
+        }
+      }
+    },
     "触れた瞬間に鳴らす" : {
       "localizations" : {
         "en" : {
@@ -1353,24 +1513,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音"
-          }
-        }
-      }
-    },
-    "録音した音" : {
-      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recorded"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "録音した音"
           }
         }
       }
@@ -1471,6 +1613,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音声を再生できませんでした。"
+          }
+        }
+      }
+    },
+    "音声ファイル" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio file"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声ファイル"
+          }
+        }
+      }
+    },
+    "音声ファイルを、新しいサウンドとして足します。" : {
+      "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds an audio file as a new sound."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声ファイルを、新しいサウンドとして足します。"
           }
         }
       }
