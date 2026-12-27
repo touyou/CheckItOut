@@ -109,7 +109,9 @@ final class SoundIntentsTests: XCTestCase {
         XCTAssertEqual(name, "beep")
         XCTAssertNil(pad)
         let exported = try await imported.exported(as: .wav)
-        XCTAssertGreaterThan(exported.data.count, 44)
+        XCTAssertTrue(exported.filename.hasPrefix("beep"), exported.filename)
+        let size = try await exported.withFile(contentType: .wav) { url, _ in try Data(contentsOf: url).count }
+        XCTAssertGreaterThan(size, 44, "url: \(String(describing: exported.fileURL)), data: \(exported.data.count)")
     }
 
     func testPlaySoundFinishes() async throws {

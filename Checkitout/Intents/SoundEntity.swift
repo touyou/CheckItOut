@@ -43,10 +43,20 @@ struct SoundEntity: AppEntity {
 extension SoundEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType: .wav) { (sound: SoundEntity) in
-            SentTransferredFile(SoundData.recordingURL(storageKey: sound.id))
+            try SentTransferredFile(sound.makeNamedCopy())
         }
         .exportingCondition { $0.isRecording }
-        .suggestedFileName { $0.name.replacing("/", with: "-") + ".wav" }
+    }
+
+    /// Save to Files names the file after the one it is handed and ignores
+    /// `suggestedFileName`, so hand over a copy that carries the sound's name.
+    /// Each export gets its own folder: the share sheet can ask more than once at a time.
+    private func makeNamedCopy() throws -> URL {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let copy = folder.appending(path: "\(name.replacing("/", with: "-").prefix(60)).wav")
+        try FileManager.default.copyItem(at: SoundData.recordingURL(storageKey: id), to: copy)
+        return copy
     }
 }
 

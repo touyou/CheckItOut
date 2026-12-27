@@ -36,6 +36,8 @@ enum SoundFileImporter {
             try output.write(from: buffer)
         }
         guard output.length > 0 else { throw CocoaError(.fileReadCorruptFile) }
+        // Writes the final header now; the sound can be exported as soon as this returns.
+        output.close()
     }
 }
 
