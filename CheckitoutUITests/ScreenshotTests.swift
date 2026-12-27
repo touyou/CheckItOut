@@ -15,6 +15,7 @@ final class ScreenshotTests: XCTestCase {
     private let launchArguments = [
         "-uitest-ephemeral-store",
         "-uitest-screenshot-fixture",
+        "-whatsNewSeenVersion", "9999",
     ]
 
     /// Set by the capture script (`TEST_RUNNER_SCREENSHOT_DUO_OPEN=1`) when shooting

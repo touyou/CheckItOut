@@ -14,7 +14,9 @@ struct ModeControls: View {
     let onSelect: (Mode) -> Void
 
     @AppStorage(SettingsKey.playOnTouchDown) private var playOnTouchDown = false
+    @Environment(SoundLibraryService.self) private var library
     @State private var showsAbout = false
+    @State private var picksFiles = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -40,14 +42,15 @@ struct ModeControls: View {
                 .buttonStyle(.glass)
                 .tint(.red)
 
-            // The app's only setting, so a menu rather than a settings screen. The About sheet
-            // (version, feedback, legal) hangs off the same menu.
+            // The app's only setting, so a menu rather than a settings screen. Importing files and
+            // the About sheet (version, feedback, legal) hang off the same menu.
             Menu {
                 Toggle(isOn: $playOnTouchDown) {
                     Text("触れた瞬間に鳴らす")
                     Text("オフのときは指を離すと鳴り、ずらすと取り消せます")
                 }
                 Divider()
+                Button("ファイルから取り込む", systemImage: "folder") { picksFiles = true }
                 Button("チェケラについて", systemImage: "info.circle") { showsAbout = true }
             } label: {
                 Label("設定", systemImage: "gearshape")
@@ -56,6 +59,13 @@ struct ModeControls: View {
             .accessibilityIdentifier("settingsMenu")
             .buttonStyle(.glass)
             .sheet(isPresented: $showsAbout) { AboutView() }
+            .fileImporter(isPresented: $picksFiles, allowedContentTypes: [.audio],
+                          allowsMultipleSelection: true) { result in
+                switch result {
+                case .success(let files): Task { await library.importSounds(from: files) }
+                case .failure(let error): library.errorMessage = error.localizedDescription
+                }
+            }
         }
         .frame(minHeight: 44)
     }

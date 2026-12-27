@@ -45,7 +45,7 @@ final class TapLatencyBenchTests: XCTestCase {
         let app = XCUIApplication()
         // The setting goes in through the arguments domain, so it never
         // persists in the simulator's defaults.
-        app.launchArguments = ["-perf-tap-bench",
+        app.launchArguments = ["-perf-tap-bench", "-whatsNewSeenVersion", "9999",
                                "-playOnTouchDown", playMode == "touch" ? "YES" : "NO"] + extraArguments
         app.launchEnvironment["PERF_TAP_BENCH_OUT"] = outputDirectory
         app.launchEnvironment["PERF_TAP_BENCH_SCENARIO"] = scenario

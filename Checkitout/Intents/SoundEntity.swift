@@ -2,7 +2,9 @@
 // the sound to play. Backed by `SoundData`; the id is its `storageKey`.
 
 import AppIntents
+import CoreTransferable
 import SwiftData
+import UniformTypeIdentifiers
 
 struct SoundEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "サウンド"
@@ -14,8 +16,8 @@ struct SoundEntity: AppEntity {
     /// Assigned pad number (1–16), or nil when the sound is not on a pad.
     @Property(title: "パッド")
     var pad: Int?
-    /// True for the person's own recordings, false for the bundled sounds.
-    @Property(title: "録音した音")
+    /// True for sounds the person recorded or imported, false for the bundled ones.
+    @Property(title: "自分で足した音")
     var isRecording: Bool
 
     var displayRepresentation: DisplayRepresentation {
@@ -33,6 +35,32 @@ struct SoundEntity: AppEntity {
         name = sound.displayName
         pad = (0..<16).contains(sound.padNum) ? sound.padNum + 1 : nil
         isRecording = !sound.isBundle
+    }
+}
+
+/// The sound's WAV, for the share sheet and for Shortcuts actions that take a file.
+/// The bundled sounds stay in the app.
+extension SoundEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(exportedContentType: .wav) { (sound: SoundEntity) in
+            // The copy is made for this one export, so the receiver may take it as is.
+            try SentTransferredFile(sound.makeNamedCopy(), allowAccessingOriginalFile: true)
+        }
+        .exportingCondition { $0.isRecording }
+    }
+
+    /// Save to Files names the file after the one it is handed and ignores
+    /// `suggestedFileName`, so hand over a copy that carries the sound's name.
+    /// Each export gets its own folder: the share sheet can ask more than once at a time.
+    private func makeNamedCopy() throws -> URL {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // File names are limited in bytes, and one emoji can take 25 of them.
+        var title = name.replacing("/", with: "-")
+        while title.utf8.count > 200 { title.removeLast() }
+        let copy = folder.appending(path: "\(title).wav")
+        try FileManager.default.copyItem(at: SoundData.recordingURL(storageKey: id), to: copy)
+        return copy
     }
 }
 

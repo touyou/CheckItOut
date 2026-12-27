@@ -52,6 +52,7 @@ struct ContentView: View {
             // Assigning a sound in edit mode stays on release, so it can
             // still be cancelled by sliding off.
             .environment(\.padsPlayOnTouchDown, playOnTouchDown && mode == .play)
+            .environment(\.padsTakeKeys, mode != .record)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Full-bleed background applied as a modifier so it can't inflate the
@@ -94,6 +95,11 @@ struct ContentView: View {
             guard let message else { return }
             errorMessage = message
             recorder.errorMessage = nil
+        }
+        .onChange(of: library.errorMessage) { _, message in
+            guard let message else { return }
+            errorMessage = message
+            library.errorMessage = nil
         }
         .onChange(of: library.isRecordingRequested, initial: true) { _, requested in
             guard requested else { return }
@@ -197,12 +203,7 @@ struct ContentView: View {
         }
         do {
             let key = try recorder.commitRecording()
-            let sound = SoundData(storageKey: key,
-                                  isBundle: false,
-                                  displayName: trimmed,
-                                  sortIndex: (sounds.map(\.sortIndex).max() ?? 0) + 1)
-            context.insert(sound)
-            try context.save()
+            try library.add(storageKey: key, named: trimmed)
             // Closing the panel is the confirmation: the new sound shows up
             // in the list behind it.
             saveCount += 1
