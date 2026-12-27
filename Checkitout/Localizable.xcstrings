@@ -219,6 +219,22 @@
       "extractionState" : "manual",
       "shouldTranslate" : false
     },
+    "iPad にキーボードをつなぐと、1234・QWER・ASDF・ZXCV の 16 個のキーがパッドになります。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a keyboard connected to your iPad, the 16 keys 1234, QWER, ASDF, and ZXCV play the pads."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPad にキーボードをつなぐと、1234・QWER・ASDF・ZXCV の 16 個のキーがパッドになります。"
+          }
+        }
+      }
+    },
     "「%@」の音声ファイルが見つかりません。" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -487,6 +503,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "キーボードで鳴らせます" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play from a Keyboard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーボードで鳴らせます"
           }
         }
       }
@@ -1019,6 +1051,22 @@
         }
       }
     },
+    "ボタンたちより：きみが持っている音も、仲間に入れられるようになったよ。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A note from the buttons: sounds you already have can join us now."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボタンたちより：きみが持っている音も、仲間に入れられるようになったよ。"
+          }
+        }
+      }
+    },
     "マイク" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
@@ -1351,6 +1399,22 @@
         }
       }
     },
+    "歯車のメニューの「ファイルから取り込む」で選ぶと、音の一覧に加わります。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Import from Files in the gear menu, and your files join the sound list."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歯車のメニューの「ファイルから取り込む」で選ぶと、音の一覧に加わります。"
+          }
+        }
+      }
+    },
     "特定商取引法に基づく表記" : {
       "localizations" : {
         "en" : {
@@ -1435,6 +1499,22 @@
         }
       }
     },
+    "自分の音を共有できます" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Your Sounds"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の音を共有できます"
+          }
+        }
+      }
+    },
     "触れた瞬間に鳴らす" : {
       "localizations" : {
         "en" : {
@@ -1513,6 +1593,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音"
+          }
+        }
+      }
+    },
+    "録音した音や取り込んだ音を WAV で渡せます。一覧の音を長押しするか、左にスワイプしてください。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the sounds you recorded or imported as WAV files. Touch and hold a sound in the list, or swipe left."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "録音した音や取り込んだ音を WAV で渡せます。一覧の音を長押しするか、左にスワイプしてください。"
           }
         }
       }
@@ -1649,6 +1745,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音声ファイルを、新しいサウンドとして足します。"
+          }
+        }
+      }
+    },
+    "音声ファイルを取り込めます" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Audio Files"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声ファイルを取り込めます"
           }
         }
       }
