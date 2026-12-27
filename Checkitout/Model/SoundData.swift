@@ -4,7 +4,8 @@ import SwiftData
 @Model
 final class SoundData {
     /// Resolves to a bundled resource name (e.g. `"touyou"`) when `isBundle`,
-    /// otherwise the *relative* filename of a recording in Documents
+    /// otherwise the *relative* filename of a recorded or imported
+    /// sound in Documents
     /// (e.g. `"<uuid>.wav"`). Storing only the relative name — rather than an
     /// absolute URL containing the sandbox container UUID — keeps recordings
     /// resolvable across app reinstalls and updates.
@@ -33,7 +34,12 @@ final class SoundData {
         if isBundle {
             return Bundle.main.url(forResource: storageKey, withExtension: "wav")
         }
-        let url = URL.documentsDirectory.appending(path: storageKey)
+        let url = Self.recordingURL(storageKey: storageKey)
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    /// Where a recorded or imported sound's file lives.
+    static func recordingURL(storageKey: String) -> URL {
+        URL.documentsDirectory.appending(path: storageKey)
     }
 }

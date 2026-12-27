@@ -15,6 +15,13 @@ struct SoundListView: View {
                     .listRowBackground(Color.black.opacity(0.25))
                     .swipeActions {
                         Button("削除", role: .destructive) { requestDelete(sound) }
+                        if !sound.isBundle {
+                            SoundShareLink(sound: sound).tint(.blue)
+                        }
+                    }
+                    // With a mouse there is no swipe; right-click gets the same menu as a long press.
+                    .contextMenu {
+                        if !sound.isBundle { SoundShareLink(sound: sound) }
                     }
             }
         }
@@ -24,6 +31,14 @@ struct SoundListView: View {
         .accessibilityIdentifier("soundList")
         .environment(\.editMode, .constant(mode == .edit ? .active : .inactive))
         .glassEffect(.regular, in: .rect(cornerRadius: 16))
+    }
+}
+
+private struct SoundShareLink: View {
+    let sound: SoundData
+
+    var body: some View {
+        ShareLink(item: SoundEntity(sound), preview: SharePreview(sound.displayName))
     }
 }
 

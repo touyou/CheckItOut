@@ -5,11 +5,13 @@
     "AudioSessionManager.stop": "plumbing: audio engine driven by the pads and the record panel",
     "AudioSessionManager.stop (2)": "plumbing: audio engine driven by the pads and the record panel",
     "AudioSessionManager.stopRecording": "plumbing: audio engine driven by the pads and the record panel",
-    "SeedService.add": "plumbing: first-launch seeding"
+    "SeedService.add": "plumbing: first-launch seeding",
+    "SoundLibraryService.importSounds": "the file picker's multi-file version of Import Sound; both use SoundFileImporter and add"
   },
   "ui": {
     "ui-button Checkitout/Views/ContentView.swift: Button(\"OK\", role: .cancel) { message.wrappedValue = nil }": "dismisses an alert or the panel",
     "ui-button Checkitout/Views/ContentView.swift: Button(\"キャンセル\", role: .cancel) { pendingDelete = nil }": "dismisses an alert or the panel",
+    "ui-button Checkitout/Views/ModeControls.swift: Button(\"ファイルから取り込む\", systemImage: \"folder\") { picksFiles = true }": "opens the system file picker; Import Sound does the same from Siri and Shortcuts",
     "ui-button Checkitout/Views/ModeControls.swift: Button(\"録音\") { onSelect(.record) }": "switches the board's mode on screen; Siri opens the record panel with Start Recording",
     "ui-button Checkitout/Views/PadGridView.swift: Button(\"パッド \\(pad.slot + 1)\", action: action)": "the pad's key on a hardware keyboard, same pad press as a touch",
     "ui-button Checkitout/Views/PadGridView.swift: Button(action: action) { PadLabel(assignedName: assignedName) }": "pad press: plays (latency-critical) or assigns through SoundLibraryService, the same service the intent uses",

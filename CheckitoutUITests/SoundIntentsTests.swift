@@ -9,7 +9,10 @@
 // Not covered here: `DeleteSoundIntent` asks for confirmation, which nothing
 // in a test can answer; its non-asking twin `DeleteSoundNowIntent` is.
 
+import AppIntents
 import AppIntentsTesting
+import AVFoundation
+import UniformTypeIdentifiers
 import XCTest
 
 @available(iOS 27.0, *)
@@ -92,6 +95,26 @@ final class SoundIntentsTests: XCTestCase {
         XCTAssertTrue(remaining.isEmpty)
     }
 
+    /// An imported file joins the board as a WAV that can be shared again.
+    func testImportSoundAddsAShareableSound() async throws {
+        let source = URL.temporaryDirectory.appending(path: "beep.caf")
+        try Self.writeTone(to: source)
+        let file = IntentFile(data: try Data(contentsOf: source), filename: "beep.caf",
+                              type: UTType("com.apple.coreaudio-format"))
+        let result = try await definitions.intents["ImportSoundIntent"].makeIntent(file: file).run()
+
+        let imported: AnyAppEntity = try result.value
+        let name: String = try imported.name
+        let pad: Int? = try imported.pad
+        XCTAssertEqual(name, "beep")
+        XCTAssertNil(pad)
+        let exported = try await imported.exported(as: .wav)
+        // Only the name and type: AppIntentsTesting (27.3) returns this file with no
+        // URL and empty `data`, though Shortcuts saves the same export whole.
+        XCTAssertEqual(exported.filename, "beep.wav")
+        XCTAssertEqual(exported.availableContentTypes, [.wav])
+    }
+
     func testPlaySoundFinishes() async throws {
         _ = try await definitions.intents["PlaySoundIntent"]
             .makeIntent(sound: try await sound(chekera))
@@ -106,6 +129,18 @@ final class SoundIntentsTests: XCTestCase {
     }
 
     // MARK: Helpers
+
+    /// 0.2 seconds of a 440 Hz tone.
+    private static func writeTone(to url: URL) throws {
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1))
+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 8_820))
+        buffer.frameLength = buffer.frameCapacity
+        let samples = try XCTUnwrap(buffer.floatChannelData)[0]
+        for frame in 0..<Int(buffer.frameLength) {
+            samples[frame] = 0.5 * sin(2 * .pi * 440 * Float(frame) / 44_100)
+        }
+        try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+    }
 
     private func sound(_ id: String) async throws -> AnyAppEntity {
         let found = try await definitions.entities["SoundEntity"].entities(identifiers: [id])

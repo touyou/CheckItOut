@@ -130,16 +130,9 @@ enum VoiceEffectRenderer {
         player.scheduleFile(file, at: nil)
         player.play()
 
-        let settings: [String: Any] = [
-            AVFormatIDKey: Int(kAudioFormatLinearPCM),
-            AVSampleRateKey: sampleRate,
-            AVNumberOfChannelsKey: 2,
-            AVLinearPCMBitDepthKey: 16,
-            AVLinearPCMIsBigEndianKey: false,
-            AVLinearPCMIsFloatKey: false
-        ]
         try? FileManager.default.removeItem(at: destination)
-        let output = try AVAudioFile(forWriting: destination, settings: settings,
+        let output = try AVAudioFile(forWriting: destination,
+                                     settings: AVAudioFile.wavSettings(sampleRate: sampleRate, channels: 2),
                                      commonFormat: .pcmFormatFloat32, interleaved: false)
         guard let buffer = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat,
                                             frameCapacity: engine.manualRenderingMaximumFrameCount) else {

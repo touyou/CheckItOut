@@ -134,14 +134,7 @@ final class Recorder {
         do {
             try AudioSessionManager.configureForRecording()
 
-            let settings: [String: Any] = [
-                AVFormatIDKey: Int(kAudioFormatLinearPCM),
-                AVSampleRateKey: 44_100.0,
-                AVNumberOfChannelsKey: 1,
-                AVLinearPCMBitDepthKey: 16,
-                AVLinearPCMIsBigEndianKey: false,
-                AVLinearPCMIsFloatKey: false
-            ]
+            let settings = AVAudioFile.wavSettings(sampleRate: 44_100, channels: 1)
             let recorder = try AVAudioRecorder(url: tempURL, settings: settings)
             recorder.prepareToRecord()
             self.recorder = recorder
@@ -201,7 +194,7 @@ final class Recorder {
 
     func commitRecording() throws -> String {
         let key = "\(UUID().uuidString).wav"
-        let destination = URL.documentsDirectory.appending(path: key)
+        let destination = SoundData.recordingURL(storageKey: key)
         previewPlayer?.stop()
         try FileManager.default.moveItem(at: processedTake(), to: destination)
         try? FileManager.default.removeItem(at: tempURL)
