@@ -17,7 +17,29 @@ enum WhatsNew {
         var id: String { version }
     }
 
-    static let releases: [Release] = []
+    static let releases: [Release] = [
+        Release(
+            version: "1.7.0",
+            greeting: "ボタンたちより：きみが持っている音も、仲間に入れられるようになったよ。",
+            items: [
+                Item(
+                    systemImage: "square.and.arrow.down",
+                    title: "音声ファイルを取り込めます",
+                    message: "歯車のメニューの「ファイルから取り込む」で選ぶと、音の一覧に加わります。"
+                ),
+                Item(
+                    systemImage: "square.and.arrow.up",
+                    title: "自分の音を共有できます",
+                    message: "録音した音や取り込んだ音を WAV で渡せます。一覧の音を長押しするか、左にスワイプしてください。"
+                ),
+                Item(
+                    systemImage: "keyboard",
+                    title: "キーボードで鳴らせます",
+                    message: "iPad にキーボードをつなぐと、1234・QWER・ASDF・ZXCV の 16 個のキーがパッドになります。"
+                ),
+            ]
+        ),
+    ]
 
     @MainActor private(set) static var pending: Release?
 

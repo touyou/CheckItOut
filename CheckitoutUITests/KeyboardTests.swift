@@ -21,7 +21,7 @@ final class KeyboardTests: XCTestCase {
             try? FileManager.default.removeItem(at: log)
 
             let app = XCUIApplication()
-            app.launchArguments = ["-perf-tap-bench", "-playOnTouchDown", playsOnTouch]
+            app.launchArguments = ["-perf-tap-bench", "-playOnTouchDown", playsOnTouch, "-whatsNewSeenVersion", "9999"]
             app.launchEnvironment["PERF_TAP_BENCH_OUT"] = URL.temporaryDirectory.path
             app.launchEnvironment["PERF_TAP_BENCH_SCENARIO"] = scenario
             app.launch()
@@ -69,7 +69,7 @@ final class KeyboardTests: XCTestCase {
 
     private func launchFixture() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture",
+        app.launchArguments = ["-uitest-ephemeral-store", "-uitest-screenshot-fixture", "-whatsNewSeenVersion", "9999",
                                "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         app.launch()
         XCTAssertTrue(app.segmentedControls["modePicker"].waitForExistence(timeout: 30))
