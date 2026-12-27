@@ -26,6 +26,7 @@ struct Pad: Identifiable {
     let id: Int      // display position 0...15
     let slot: Int    // assignment index (preserves the original button tags)
     let color: PadColor
+    let key: Character
 }
 
 /// The 16 pads in display order, using a natural slot mapping (PAD01→slot 0 …
@@ -34,7 +35,9 @@ struct Pad: Identifiable {
 /// remapped to this scheme during migration — see RealmMigrationReader.)
 let pads: [Pad] = {
     let colors: [PadColor] = [.red, .yellow, .green, .blue]
+    // The left block of a keyboard, so the keys sit in the same 4 × 4 shape.
+    let keys = Array("1234qwerasdfzxcv")
     return (0..<16).map { i in
-        Pad(id: i, slot: i, color: colors[i / 4])
+        Pad(id: i, slot: i, color: colors[i / 4], key: keys[i])
     }
 }()

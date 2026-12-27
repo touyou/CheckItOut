@@ -52,6 +52,7 @@ struct ContentView: View {
             // Assigning a sound in edit mode stays on release, so it can
             // still be cancelled by sliding off.
             .environment(\.padsPlayOnTouchDown, playOnTouchDown && mode == .play)
+            .environment(\.padsTakeKeys, mode != .record)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Full-bleed background applied as a modifier so it can't inflate the
