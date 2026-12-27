@@ -40,15 +40,18 @@ struct PadButton: View {
     let action: () -> Void
 
     @Environment(\.padsPlayOnTouchDown) private var playsOnTouchDown
+    @Environment(\.padsTakeKeys) private var takesKeys
+    @State private var keyPressCount = 0
+    @State private var isLitByKey = false
 
     var body: some View {
         Group {
             if playsOnTouchDown {
-                TouchDownPad(pad: pad, action: action) { PadLabel(assignedName: assignedName) }
+                TouchDownPad(pad: pad, isLit: isLitByKey, action: action) { PadLabel(assignedName: assignedName) }
             } else {
                 // Fires on release, so sliding off the pad cancels the press.
                 Button(action: action) { PadLabel(assignedName: assignedName) }
-                    .buttonStyle(PadButtonStyle(pad: pad))
+                    .buttonStyle(PadButtonStyle(pad: pad, isLit: isLitByKey))
             }
         }
         // パッドの名前は縮めて収めているので、大きな文字の設定では長押しで拡大して読めるようにする
@@ -64,11 +67,42 @@ struct PadButton: View {
         .accessibilityValue(assignedName.map { Text(verbatim: $0) } ?? Text("未割り当て"))
         .accessibilityInputLabels(inputLabels)
         .accessibilityIdentifier("pad-\(pad.slot)")
+        .background {
+            if takesKeys {
+                PadKeyButton(pad: pad) {
+                    action()
+                    keyPressCount += 1
+                }
+            }
+        }
+        // A shortcut reports only the press, so light the pad briefly.
+        .task(id: keyPressCount) {
+            guard keyPressCount > 0 else { return }
+            isLitByKey = true
+            do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
+            isLitByKey = false
+        }
     }
 
     /// 音声コントロールで「パッド 3 をタップ」とも音の名前でも押せるようにする
     private var inputLabels: [Text] {
         [Text("パッド \(pad.slot + 1)")] + (assignedName.map { [Text(verbatim: $0)] } ?? [])
+    }
+}
+
+/// Holds the pad's key. Separate from the pad because `keyboardShortcut` needs a
+/// `Button`, which the play-on-touch pad isn't. The title is what the system lists
+/// while ⌘ is held.
+private struct PadKeyButton: View {
+    let pad: Pad
+    let action: () -> Void
+
+    var body: some View {
+        Button("パッド \(pad.slot + 1)", action: action)
+            .keyboardShortcut(KeyEquivalent(pad.key), modifiers: [])
+            .buttonRepeatBehavior(.disabled)
+            .opacity(0)
+            .accessibilityHidden(true)
     }
 }
 
@@ -97,6 +131,8 @@ extension EnvironmentValues {
     /// Pads fire as soon as a finger touches them (the "play on touch"
     /// setting, play mode only) instead of on release.
     @Entry var padsPlayOnTouchDown = false
+    /// Off while the record panel is up, so its name field gets the letters.
+    @Entry var padsTakeKeys = true
 }
 
 /// A pad that fires the moment a finger lands on it. Each pad tracks its own
@@ -104,13 +140,14 @@ extension EnvironmentValues {
 /// button.
 private struct TouchDownPad<Content: View>: View {
     let pad: Pad
+    let isLit: Bool
     let action: () -> Void
     @ViewBuilder let label: Content
 
     @State private var isPressed = false
 
     var body: some View {
-        PadFace(pad: pad, isPressed: isPressed) { label }
+        PadFace(pad: pad, isPressed: isPressed || isLit) { label }
             .contentShape(.rect)
             // A UIKit recognizer rather than `DragGesture(minimumDistance: 0)`,
             // which only reported the touch around the time the finger lifted.
@@ -179,8 +216,9 @@ private struct PadFace<Content: View>: View {
 
 private struct PadButtonStyle: ButtonStyle {
     let pad: Pad
+    let isLit: Bool
 
     func makeBody(configuration: Configuration) -> some View {
-        PadFace(pad: pad, isPressed: configuration.isPressed) { configuration.label }
+        PadFace(pad: pad, isPressed: configuration.isPressed || isLit) { configuration.label }
     }
 }
