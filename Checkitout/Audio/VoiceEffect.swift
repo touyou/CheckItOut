@@ -35,7 +35,7 @@ enum VoiceEffect: String, CaseIterable, Identifiable {
         case .fast: "hare"
         case .slow: "tortoise"
         case .echo: "dot.radiowaves.right"
-        case .hall: "building.columns"
+        case .hall: "music.note.house"
         }
     }
 
