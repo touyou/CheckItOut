@@ -42,7 +42,7 @@ struct AssignSoundToPadIntent: AppIntent {
 /// system knows it as "delete" rather than by its title alone.
 struct DeleteSoundIntent: DeleteIntent {
     static let title: LocalizedStringResource = "サウンドを削除"
-    static let description = IntentDescription("サウンドボードからサウンドを削除します。録音した音は元に戻せません。")
+    static let description = IntentDescription("サウンドボードからサウンドを削除します。録音した音と取り込んだ音は元に戻せません。")
     static let supportedModes: IntentModes = .background
     @available(iOS 27.0, *)
     static var allowedExecutionTargets: IntentExecutionTargets { [.main] }

@@ -699,20 +699,20 @@
         }
       }
     },
-    "サウンドボードからサウンドを削除します。録音した音は元に戻せません。" : {
+    "サウンドボードからサウンドを削除します。録音した音と取り込んだ音は元に戻せません。" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletes sounds from the soundboard. Deleted recordings can’t be restored."
+            "value" : "Deletes sounds from the soundboard. Sounds you recorded or imported can’t be restored."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サウンドボードからサウンドを削除します。録音した音は元に戻せません。"
+            "value" : "サウンドボードからサウンドを削除します。録音した音と取り込んだ音は元に戻せません。"
           }
         }
       }
@@ -1781,20 +1781,20 @@
         }
       }
     },
-    "鳴らすサウンド。パッドに並んでいる音か、録音した音の名前" : {
+    "鳴らすサウンド。パッドに並んでいる音か、録音した音や取り込んだ音の名前" : {
       "comment" : "App Intents copy (resolved from the app's main bundle; not auto-extracted).",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The sound to play: one on the pads, or a recording, by name."
+            "value" : "The sound to play: one on the pads, or one you recorded or imported, by name."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "鳴らすサウンド。パッドに並んでいる音か、録音した音の名前"
+            "value" : "鳴らすサウンド。パッドに並んでいる音か、録音した音や取り込んだ音の名前"
           }
         }
       }
