@@ -75,7 +75,7 @@ final class ScreenshotTests: XCTestCase {
         let modePicker = app.segmentedControls["modePicker"]
         XCTAssertTrue(modePicker.waitForExistence(timeout: 30), "Main screen should show the mode picker")
         // パッドの音の名前は VoiceOver の値として出る（名前は「パッド n」）
-        let seededPad = app.buttons.matching(NSPredicate(format: "value IN %@", ["バスドラ", "Kick"])).firstMatch
+        let seededPad = app.buttons.matching(NSPredicate(format: "value IN %@", ["バスドラ", "Kick", "底鼓"])).firstMatch
         XCTAssertTrue(seededPad.waitForExistence(timeout: 10),
                       "Screenshot fixture should have seeded the sounds")
         settle()
@@ -83,7 +83,7 @@ final class ScreenshotTests: XCTestCase {
 
         // 2. Edit mode, with an unassigned sound picked and ready to drop on a pad.
         modePicker.buttons.element(boundBy: 1).tap()
-        let row = app.collectionViews["soundList"].staticTexts.matching(NSPredicate(format: "label IN %@", ["笑い声", "Laugh"])).firstMatch
+        let row = app.collectionViews["soundList"].staticTexts.matching(NSPredicate(format: "label IN %@", ["笑い声", "Laugh", "笑声"])).firstMatch
         if !row.isHittable {
             app.collectionViews["soundList"].swipeUp()
         }

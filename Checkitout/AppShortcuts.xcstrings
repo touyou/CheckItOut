@@ -26,6 +26,18 @@
               "${applicationName}でサウンドを再生"
             ]
           }
+        },
+        "zh-Hans": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "用${applicationName}播放${sound}",
+              "在${applicationName}里放一下${sound}",
+              "让${applicationName}来一声${sound}",
+              "用${applicationName}放个声音",
+              "打开${applicationName}播放音效"
+            ]
+          }
         }
       }
     },
@@ -48,6 +60,17 @@
               "${applicationName}で録音",
               "${applicationName}で録音して",
               "${applicationName}で新しい音を録音"
+            ]
+          }
+        },
+        "zh-Hans": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "用${applicationName}录音",
+              "在${applicationName}里录个声音",
+              "用${applicationName}录制新声音",
+              "打开${applicationName}开始录音"
             ]
           }
         }

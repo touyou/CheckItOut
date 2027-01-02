@@ -180,6 +180,7 @@
 				en,
 				Base,
 				ja,
+				"zh-Hans",
 			);
 			mainGroup = 463806201E5D35DD00BD117F;
 			packageReferences = (

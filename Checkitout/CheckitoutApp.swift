@@ -80,6 +80,10 @@ extension Font {
     /// The app's brand font (registered via `UIAppFonts` in Info.plist).
     /// `.custom(_:size:)` も body 基準で伸びるので、伸び方を揃えるため文字のスタイルを必ず渡す
     static func brand(_ size: CGFloat, relativeTo style: Font.TextStyle) -> Font {
-        .custom("Corporate-Logo-Bold", size: size, relativeTo: style)
+        .custom(brandFontName, size: size, relativeTo: style)
     }
+
+    /// Corporate Logo には簡体字が入っていない（「调」「开」など）。無い字だけ別の書体で出て太さがそろわないので、簡体字の画面は全部 PingFang にする
+    private static let brandFontName =
+        Bundle.main.preferredLocalizations.first == "zh-Hans" ? "PingFangSC-Semibold" : "Corporate-Logo-Bold"
 }
