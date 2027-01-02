@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "${entities}を削除"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除${entities}"
+          }
         }
       }
     },
@@ -33,6 +39,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${file}を取り込む"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入${file}"
           }
         }
       }
@@ -52,6 +64,12 @@
             "state" : "translated",
             "value" : "${sound}をパッド${pad}に割り当てる"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将${sound}分配到打击垫 ${pad}"
+          }
         }
       }
     },
@@ -69,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "${sound}を鳴らす"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放${sound}"
           }
         }
       }
@@ -92,6 +116,12 @@
             "state" : "translated",
             "value" : "%1$@をパッド%2$lldに割り当てました。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已将“%1$@”分配到打击垫 %2$lld。"
+          }
         }
       }
     },
@@ -109,6 +139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@を削除してよいですか？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除“%@”吗？"
           }
         }
       }
@@ -128,6 +164,12 @@
             "state" : "translated",
             "value" : "%@を削除しました。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除“%@”。"
+          }
         }
       }
     },
@@ -143,6 +185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@を削除しますか？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除“%@”吗？"
           }
         }
       }
@@ -162,6 +210,12 @@
             "state" : "translated",
             "value" : "%@を取り込みました。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已导入“%@”。"
+          }
         }
       }
     },
@@ -180,6 +234,12 @@
             "state" : "translated",
             "value" : "1 から 16 のパッドの番号（左上が 1）"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打击垫的编号，从 1 到 16（左上角为 1）。"
+          }
         }
       }
     },
@@ -196,6 +256,12 @@
             "state" : "translated",
             "value" : "App Store で購入を確認できませんでした。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法通过 App Store 验证此次购买。"
+          }
         }
       }
     },
@@ -211,6 +277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
           }
         }
       }
@@ -232,6 +304,12 @@
             "state" : "translated",
             "value" : "iPad にキーボードをつなぐと、1234・QWER・ASDF・ZXCV の 16 個のキーがパッドになります。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 iPad 连接键盘后，1234、QWER、ASDF、ZXCV 这 16 个按键就能当打击垫用。"
+          }
         }
       }
     },
@@ -249,6 +327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「%@」の音声ファイルが見つかりません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到“%@”的音频文件。"
           }
         }
       }
@@ -268,6 +352,12 @@
             "state" : "translated",
             "value" : "「%@」を取り込めませんでした。音声ファイルとして開けるか確認してください。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法导入“%@”。请确认它能作为音频文件打开。"
+          }
         }
       }
     },
@@ -284,6 +374,12 @@
             "state" : "translated",
             "value" : "ありがとう！ ぼくら、もっといい音で鳴れるようにがんばるね。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谢谢你！我们会加油，发出更好听的声音。"
+          }
         }
       }
     },
@@ -299,6 +395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "お昼ごはん"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一顿午餐"
           }
         }
       }
@@ -328,6 +430,12 @@
             "state" : "translated",
             "value" : "これまでに %lld 回応援してもらいました。ありがとう！"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已经为我们加油 %lld 次了。谢谢！"
+          }
         }
       }
     },
@@ -343,6 +451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "そのまま"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原声"
           }
         }
       }
@@ -360,6 +474,12 @@
             "state" : "translated",
             "value" : "ぼくらを鳴らしてみない？ 好きな音をボタンにして鳴らせるサウンドボード「チェケラ」だよ。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要不要来按按我们？CheckItOut 是一款音效板，你喜欢的声音都能变成按钮，一按就响。"
+          }
         }
       }
     },
@@ -375,6 +495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "アプリを共有"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享 App"
           }
         }
       }
@@ -392,6 +518,12 @@
             "state" : "translated",
             "value" : "アプリを評価"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 App 评分"
+          }
         }
       }
     },
@@ -407,6 +539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "エコー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回声"
           }
         }
       }
@@ -424,6 +562,12 @@
             "state" : "translated",
             "value" : "エフェクト"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "效果"
+          }
         }
       }
     },
@@ -439,6 +583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "エフェクトをかけられませんでした。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法应用效果。"
           }
         }
       }
@@ -456,6 +606,12 @@
             "state" : "translated",
             "value" : "エラー"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "错误"
+          }
         }
       }
     },
@@ -471,6 +627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "オフのときは指を離すと鳴り、ずらすと取り消せます"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭后，抬起手指时才会播放，滑开即可取消"
           }
         }
       }
@@ -488,6 +650,12 @@
             "state" : "translated",
             "value" : "オープンソースライセンス"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开源许可"
+          }
         }
       }
     },
@@ -503,6 +671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キャンセル"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
           }
         }
       }
@@ -520,6 +694,12 @@
             "state" : "translated",
             "value" : "キーボードで鳴らせます"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用键盘演奏"
+          }
         }
       }
     },
@@ -536,6 +716,12 @@
             "state" : "translated",
             "value" : "ケーキも添えて"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咖啡配蛋糕"
+          }
         }
       }
     },
@@ -551,6 +737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "コーヒー一杯"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一杯咖啡"
           }
         }
       }
@@ -570,6 +762,12 @@
             "state" : "translated",
             "value" : "サウンド"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "声音"
+          }
         }
       }
     },
@@ -587,6 +785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドが見つかりません。削除された可能性があります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到这个声音，可能已被删除。"
           }
         }
       }
@@ -606,6 +810,12 @@
             "state" : "translated",
             "value" : "サウンドを 16 個あるパッドのひとつに割り当てます。そのパッドにあった音は外れます。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将声音放到 16 个打击垫中的一个。该打击垫上原来的声音会被换下来。"
+          }
         }
       }
     },
@@ -623,6 +833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドをすぐに削除"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即删除声音"
           }
         }
       }
@@ -642,6 +858,12 @@
             "state" : "translated",
             "value" : "サウンドをパッドに割り当てる"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将声音分配到打击垫"
+          }
         }
       }
     },
@@ -659,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドを削除"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除声音"
           }
         }
       }
@@ -678,6 +906,12 @@
             "state" : "translated",
             "value" : "サウンドを取り込む"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入声音"
+          }
         }
       }
     },
@@ -695,6 +929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドを鳴らす"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放声音"
           }
         }
       }
@@ -714,6 +954,12 @@
             "state" : "translated",
             "value" : "サウンドボードからサウンドを削除します。録音した音と取り込んだ音は元に戻せません。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从音效板中删除声音。你录制或导入的声音删除后无法恢复。"
+          }
         }
       }
     },
@@ -731,6 +977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "サウンドボードの音を再生します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放音效板上的声音。"
           }
         }
       }
@@ -750,6 +1002,12 @@
             "state" : "translated",
             "value" : "サウンド名"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
         }
       }
     },
@@ -765,6 +1023,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スロー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "慢放"
           }
         }
       }
@@ -782,6 +1046,12 @@
             "state" : "translated",
             "value" : "セーブに失敗しました。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存声音。"
+          }
         }
       }
     },
@@ -797,6 +1067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "チェケラ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CheckItOut"
           }
         }
       }
@@ -814,6 +1090,12 @@
             "state" : "translated",
             "value" : "チェケラ の新機能"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CheckItOut 新功能"
+          }
         }
       }
     },
@@ -829,6 +1111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "チェケラについて"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于 CheckItOut"
           }
         }
       }
@@ -848,6 +1136,12 @@
             "state" : "translated",
             "value" : "チェケラを開いて、新しいサウンドを録音する画面を出します。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 App，进入录制新声音的界面。"
+          }
         }
       }
     },
@@ -863,6 +1157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "バージョン %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@"
           }
         }
       }
@@ -882,6 +1182,12 @@
             "state" : "translated",
             "value" : "パッド"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打击垫"
+          }
         }
       }
     },
@@ -898,6 +1204,12 @@
             "state" : "translated",
             "value" : "パッド %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打击垫 %lld"
+          }
         }
       }
     },
@@ -913,6 +1225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "パッドに割り当てられませんでした。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将声音放到打击垫上。"
           }
         }
       }
@@ -932,6 +1250,12 @@
             "state" : "translated",
             "value" : "パッドに置くサウンド"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要放到打击垫上的声音。"
+          }
         }
       }
     },
@@ -949,6 +1273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "パッドの番号は 1 から 16 で指定してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择 1 到 16 之间的打击垫编号。"
           }
         }
       }
@@ -968,6 +1298,12 @@
             "state" : "translated",
             "value" : "ファイル"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件"
+          }
         }
       }
     },
@@ -983,6 +1319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ファイルから取り込む"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从文件导入"
           }
         }
       }
@@ -1000,6 +1342,12 @@
             "state" : "translated",
             "value" : "フィードバック"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反馈"
+          }
         }
       }
     },
@@ -1015,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プライバシーポリシー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私政策"
           }
         }
       }
@@ -1032,6 +1386,12 @@
             "state" : "translated",
             "value" : "プレビューの再生に失敗しました。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法播放预览。"
+          }
         }
       }
     },
@@ -1048,6 +1408,12 @@
             "state" : "translated",
             "value" : "ホール"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音乐厅"
+          }
         }
       }
     },
@@ -1063,6 +1429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ボタンたちより：きみが持っている音も、仲間に入れられるようになったよ。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按钮们的留言：你手里现成的声音，现在也能加入我们啦。"
           }
         }
       }
@@ -1082,6 +1454,12 @@
             "state" : "translated",
             "value" : "マイク"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "麦克风"
+          }
         }
       }
     },
@@ -1097,6 +1475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "マイクの使用が許可されていません。設定から許可してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "麦克风访问权限已关闭。你可以在“设置”中打开。"
           }
         }
       }
@@ -1114,6 +1498,12 @@
             "state" : "translated",
             "value" : "モード"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模式"
+          }
         }
       }
     },
@@ -1130,6 +1520,12 @@
             "state" : "translated",
             "value" : "低い声"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降调"
+          }
         }
       }
     },
@@ -1142,6 +1538,12 @@
           }
         },
         "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存"
@@ -1162,6 +1564,12 @@
             "state" : "translated",
             "value" : "再生"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放"
+          }
         }
       }
     },
@@ -1177,6 +1585,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "削除"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
           }
         }
       }
@@ -1196,6 +1610,12 @@
             "state" : "translated",
             "value" : "削除するサウンド。1 つ以上"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除的声音，可以是一个或多个。"
+          }
         }
       }
     },
@@ -1213,6 +1633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "割り当て"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分配"
           }
         }
       }
@@ -1232,6 +1658,12 @@
             "state" : "translated",
             "value" : "取り込み"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入"
+          }
         }
       }
     },
@@ -1250,6 +1682,12 @@
             "state" : "translated",
             "value" : "取り込む音声ファイル"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要导入的音频文件。"
+          }
         }
       }
     },
@@ -1266,6 +1704,12 @@
             "state" : "translated",
             "value" : "名前"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
         }
       }
     },
@@ -1281,6 +1725,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名前を設定してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请给声音起个名字。"
           }
         }
       }
@@ -1300,6 +1750,12 @@
             "state" : "translated",
             "value" : "新しい音"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新声音"
+          }
         }
       }
     },
@@ -1315,6 +1771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新機能"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新功能"
           }
         }
       }
@@ -1332,6 +1794,12 @@
             "state" : "translated",
             "value" : "日本で開発しています。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发于日本。"
+          }
         }
       }
     },
@@ -1347,6 +1815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "早回し"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快放"
           }
         }
       }
@@ -1364,6 +1838,12 @@
             "state" : "translated",
             "value" : "未割り当て"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未分配"
+          }
         }
       }
     },
@@ -1379,6 +1859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "機能は増えないけれど、チェケラを続けていく励みになります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持后不会增加功能，但会成为 CheckItOut 继续做下去的动力。"
           }
         }
       }
@@ -1396,6 +1882,12 @@
             "state" : "translated",
             "value" : "機能要望・不具合報告"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "功能建议与问题反馈"
+          }
         }
       }
     },
@@ -1412,6 +1904,12 @@
             "state" : "translated",
             "value" : "歯車のメニューの「ファイルから取り込む」で選ぶと、音の一覧に加わります。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在齿轮菜单中选取“从文件导入”，选好的文件就会加入声音列表。"
+          }
         }
       }
     },
@@ -1427,6 +1925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "特定商取引法に基づく表記"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "法律声明（日本）"
           }
         }
       }
@@ -1446,6 +1950,12 @@
             "state" : "translated",
             "value" : "確認せずにサウンドを削除します。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接删除声音，不再询问。"
+          }
         }
       }
     },
@@ -1462,6 +1972,12 @@
             "state" : "translated",
             "value" : "続ける"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
+          }
         }
       }
     },
@@ -1477,6 +1993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "編集"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑"
           }
         }
       }
@@ -1496,6 +2018,12 @@
             "state" : "translated",
             "value" : "自分で足した音"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由你添加"
+          }
         }
       }
     },
@@ -1511,6 +2039,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自分の音を共有できます"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享你添加的声音"
           }
         }
       }
@@ -1528,6 +2062,12 @@
             "state" : "translated",
             "value" : "触れた瞬間に鳴らす"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触碰即播放"
+          }
         }
       }
     },
@@ -1544,6 +2084,12 @@
             "state" : "translated",
             "value" : "設定"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
+          }
         }
       }
     },
@@ -1559,6 +2105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "購入が完了しませんでした。料金はかかっていません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "购买未完成，没有向你收费。"
           }
         }
       }
@@ -1578,6 +2130,12 @@
             "state" : "translated",
             "value" : "配置"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放置"
+          }
         }
       }
     },
@@ -1593,6 +2151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录音"
           }
         }
       }
@@ -1610,6 +2174,12 @@
             "state" : "translated",
             "value" : "録音した音や取り込んだ音を WAV で渡せます。一覧の音を長押しするか、左にスワイプしてください。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制或导入的声音可以作为 WAV 文件分享。按住列表中的声音，或向左轻扫即可。"
+          }
         }
       }
     },
@@ -1625,6 +2195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音の開始に失敗しました。マイクの使用を許可しているか確認してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法开始录音。请确认已允许访问麦克风。"
           }
         }
       }
@@ -1644,6 +2220,12 @@
             "state" : "translated",
             "value" : "録音を始める"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始录音"
+          }
         }
       }
     },
@@ -1659,6 +2241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "閉じる"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
           }
         }
       }
@@ -1676,6 +2264,12 @@
             "state" : "translated",
             "value" : "開発を応援する"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持开发者"
+          }
         }
       }
     },
@@ -1691,6 +2285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開発者について"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于开发者"
           }
         }
       }
@@ -1710,6 +2310,12 @@
             "state" : "translated",
             "value" : "音声を再生できませんでした。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法播放声音。"
+          }
         }
       }
     },
@@ -1727,6 +2333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音声ファイル"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音频文件"
           }
         }
       }
@@ -1746,6 +2358,12 @@
             "state" : "translated",
             "value" : "音声ファイルを、新しいサウンドとして足します。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将音频文件添加为新声音。"
+          }
         }
       }
     },
@@ -1762,6 +2380,12 @@
             "state" : "translated",
             "value" : "音声ファイルを取り込めます"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入音频文件"
+          }
         }
       }
     },
@@ -1777,6 +2401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "高い声"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升调"
           }
         }
       }
@@ -1795,6 +2425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鳴らすサウンド。パッドに並んでいる音か、録音した音や取り込んだ音の名前"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要播放的声音：打击垫上的声音，或你录制、导入的声音的名称。"
           }
         }
       }

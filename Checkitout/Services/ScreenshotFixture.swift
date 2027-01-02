@@ -31,10 +31,14 @@ enum ScreenshotFixture {
         #endif
     }
 
-    static var recordingTitle: String { isJapanese ? "チェックイットアウト！" : "Check it out!" }
+    static var recordingTitle: String { localized(ja: "チェックイットアウト！", en: "Check it out!", zh: "Check it out!") }
 
-    private static var isJapanese: Bool {
-        Locale.preferredLanguages.first?.hasPrefix("ja") ?? false
+    private static func localized(ja: String, en: String, zh: String) -> String {
+        switch Locale.preferredLanguages.first?.prefix(2) {
+        case "ja": ja
+        case "zh": zh
+        default: en
+        }
     }
 
     /// Inserts a full-looking board: most pads assigned, a few sounds still
@@ -45,29 +49,29 @@ enum ScreenshotFixture {
         // Bundled sounds keep their real files (they ship in Release too); the
         // rest stand in for the user's own recordings. Their files don't
         // exist, which only means those pads stay silent during the capture.
-        let sounds: [(key: String, isBundle: Bool, ja: String, en: String, pad: Int)] = [
-            ("touyou", true, "バスドラ", "Kick", 0),
-            ("15minnade_cut", true, "みんなで", "Everybody", 1),
-            ("16chekera_cut", true, "チェケラ", "Check It Out", 2),
-            ("fixture-yeah.wav", false, "イェー！", "Yeah!", 3),
-            ("fixture-clap.wav", false, "拍手", "Clap", 4),
-            ("fixture-snare.wav", false, "スネア", "Snare", 5),
-            ("fixture-hihat.wav", false, "ハイハット", "Hi-Hat", 6),
-            ("fixture-scratch.wav", false, "スクラッチ", "Scratch", 7),
-            ("fixture-cheer.wav", false, "歓声", "Cheer", 8),
-            ("fixture-drumroll.wav", false, "ドラムロール", "Drumroll", 9),
-            ("fixture-kanpai.wav", false, "かんぱーい", "Cheers!", 10),
-            ("fixture-correct.wav", false, "ピンポン", "Ding Ding", 11),
-            ("fixture-wrong.wav", false, "ブブー", "Buzzer", 12),
-            ("fixture-otsukare.wav", false, "おつかれ", "Good Job", 13),
-            ("fixture-horn.wav", false, "エアホーン", "Air Horn", 14),
-            ("fixture-laugh.wav", false, "笑い声", "Laugh", -1),
-            ("fixture-jingle.wav", false, "ジングル", "Jingle", -1),
+        let sounds: [(key: String, isBundle: Bool, ja: String, en: String, zh: String, pad: Int)] = [
+            ("touyou", true, "バスドラ", "Kick", "底鼓", 0),
+            ("15minnade_cut", true, "みんなで", "Everybody", "大家一起", 1),
+            ("16chekera_cut", true, "チェケラ", "Check It Out", "Check It Out", 2),
+            ("fixture-yeah.wav", false, "イェー！", "Yeah!", "耶！", 3),
+            ("fixture-clap.wav", false, "拍手", "Clap", "拍手", 4),
+            ("fixture-snare.wav", false, "スネア", "Snare", "军鼓", 5),
+            ("fixture-hihat.wav", false, "ハイハット", "Hi-Hat", "踩镲", 6),
+            ("fixture-scratch.wav", false, "スクラッチ", "Scratch", "搓碟", 7),
+            ("fixture-cheer.wav", false, "歓声", "Cheer", "欢呼", 8),
+            ("fixture-drumroll.wav", false, "ドラムロール", "Drumroll", "鼓声滚奏", 9),
+            ("fixture-kanpai.wav", false, "かんぱーい", "Cheers!", "干杯！", 10),
+            ("fixture-correct.wav", false, "ピンポン", "Ding Ding", "答对了", 11),
+            ("fixture-wrong.wav", false, "ブブー", "Buzzer", "答错了", 12),
+            ("fixture-otsukare.wav", false, "おつかれ", "Good Job", "辛苦啦", 13),
+            ("fixture-horn.wav", false, "エアホーン", "Air Horn", "气笛", 14),
+            ("fixture-laugh.wav", false, "笑い声", "Laugh", "笑声", -1),
+            ("fixture-jingle.wav", false, "ジングル", "Jingle", "小旋律", -1),
         ]
         for (index, sound) in sounds.enumerated() {
             context.insert(SoundData(storageKey: sound.key,
                                      isBundle: sound.isBundle,
-                                     displayName: isJapanese ? sound.ja : sound.en,
+                                     displayName: localized(ja: sound.ja, en: sound.en, zh: sound.zh),
                                      padNum: sound.pad,
                                      sortIndex: index))
         }

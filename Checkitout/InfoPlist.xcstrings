@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "あなたの声や掛け声を録音し、サウンドボードのボタンとして登録するために使用します。例：「Check It Out！」と叫んだ音声を録音して、ボタンに割り当てることができます。"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CheckItOut 需要使用麦克风录制你的声音和其他声音，这样你就能把它们放到音效板的打击垫上。例如，喊一声“Check it out!”，再把它放到打击垫上。"
+          }
         }
       }
     }
